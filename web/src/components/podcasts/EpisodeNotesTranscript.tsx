@@ -17,6 +17,7 @@ import {
   Sliders,
 } from "lucide-react";
 import type { PodcastData } from "@/types/podcast";
+import { withBasePath } from "@/lib/basePath";
 
 interface TranscriptSegment {
   id: number;
@@ -77,7 +78,7 @@ export default function EpisodeNotesTranscript({
       setIsLoading(true);
       try {
         const savedKey = typeof window !== "undefined" ? localStorage.getItem("uh_groq_key") || "" : "";
-        const res = await fetch("/api/podcasts/transcribe", {
+        const res = await fetch(withBasePath("/api/podcasts/transcribe"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -117,7 +118,7 @@ export default function EpisodeNotesTranscript({
     setIsTranscribing(true);
     try {
       const savedKey = typeof window !== "undefined" ? localStorage.getItem("uh_groq_key") || "" : "";
-      const res = await fetch("/api/podcasts/transcribe", {
+      const res = await fetch(withBasePath("/api/podcasts/transcribe"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

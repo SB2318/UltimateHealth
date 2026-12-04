@@ -109,99 +109,138 @@ export default async function HealthResourceDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
       <SiteHeader />
-      <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
-        <section className="mx-auto max-w-3xl px-4 pb-16 pt-28 sm:px-6">
+      <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white overflow-x-hidden">
+        <div
+          className="w-full px-6 sm:px-8 lg:px-10 pb-20 pt-28"
+          style={{ maxWidth: "1080px", marginInline: "auto" }}
+        >
+          {/* Breadcrumb */}
           <Link
             href={directoryUrl}
             aria-label="Back to all public health resources"
             className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-300 dark:hover:text-teal-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
           >
             <ArrowLeft size={16} aria-hidden="true" />
-            All public health resources
+            <span>All public health resources</span>
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-teal-600/10 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
-              {resource.category}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              <BadgeCheck size={13} aria-hidden="true" />
-              {SOURCE_TYPE_LABELS[resource.sourceType]}
-            </span>
-            {resource.freeAccess ? (
-              <span className="inline-flex items-center rounded-full bg-emerald-600/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
-                Free access
-              </span>
-            ) : null}
-          </div>
+          {/* 2-Column Balanced Desktop Layout */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 lg:gap-10 items-start">
+            {/* Left Main Content Column */}
+            <div className="min-w-0">
+              {/* Category & Source Badges */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center rounded-full bg-teal-600/10 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-400/10 dark:text-teal-300 border border-teal-600/15">
+                  {resource.category}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  <BadgeCheck size={13} aria-hidden="true" className="text-teal-600 dark:text-teal-400" />
+                  {SOURCE_TYPE_LABELS[resource.sourceType]}
+                </span>
+                {resource.freeAccess ? (
+                  <span className="inline-flex items-center rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300 border border-emerald-600/15">
+                    Free access
+                  </span>
+                ) : null}
+              </div>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            {resource.title}
-          </h1>
+              {/* Balanced Title */}
+              <h1 className="mt-5 text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-slate-900 dark:text-white">
+                {resource.title}
+              </h1>
 
-          {resource.description ? (
-            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
-              {resource.description}
-            </p>
-          ) : null}
+              {/* Readable Description */}
+              {resource.description ? (
+                <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+                  {resource.description}
+                </p>
+              ) : null}
 
-          {details.length > 0 ? (
-            <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
-              {details.map((detail) => (
-                <div
-                  key={detail.label}
-                  className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-4"
-                >
-                  <dt className="w-32 shrink-0 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    {detail.label}
-                  </dt>
-                  <dd className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {detail.value}
-                  </dd>
+              {/* Resource Information Card */}
+              {details.length > 0 ? (
+                <section className="mt-8" aria-labelledby="resource-info-heading">
+                  <h2
+                    id="resource-info-heading"
+                    className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
+                  >
+                    Resource information
+                  </h2>
+                  <dl className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900 shadow-2xs overflow-hidden">
+                    {details.map((detail) => (
+                      <div
+                        key={detail.label}
+                        className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+                      >
+                        <dt className="w-36 shrink-0 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                          {detail.label}
+                        </dt>
+                        <dd className="text-sm leading-relaxed text-slate-900 dark:text-slate-100 font-medium break-words">
+                          {detail.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
+              {/* Styled Tag Pills */}
+              {resource.tags.length > 0 ? (
+                <div className="mt-8">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                    Topics &amp; Keywords
+                  </h2>
+                  <ul
+                    aria-label="Tags"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {resource.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-2xs"
+                      >
+                        #{tag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            </dl>
-          ) : null}
+              ) : null}
+            </div>
 
-          {resource.tags.length > 0 ? (
-            <ul
-              aria-label="Tags"
-              className="mt-6 flex flex-wrap gap-2"
-            >
-              {resource.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+            {/* Right Sticky Sidebar: Official CTA + Disclaimer */}
+            <aside className="lg:sticky lg:top-28 space-y-6">
+              {externalProps ? (
+                <div className="rounded-2xl border border-teal-600/25 bg-white dark:bg-slate-900 p-6 shadow-sm">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                    Official resource
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Visit the official portal for verified details, eligibility, and direct access.
+                  </p>
+                  <a
+                    {...externalProps}
+                    aria-label={`Visit official source for ${resource.title} (opens in a new tab, leaves UltimateHealth)`}
+                    className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-500 dark:hover:bg-teal-600 shadow-xs"
+                  >
+                    <span>Visit official source</span>
+                    <ExternalLink size={16} aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab, leaves UltimateHealth)</span>
+                  </a>
+                </div>
+              ) : null}
 
-          {externalProps ? (
-            <a
-              {...externalProps}
-              aria-label={`Visit official source for ${resource.title} (opens in a new tab, leaves UltimateHealth)`}
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-500 dark:hover:bg-teal-600"
-            >
-              Visit official source
-              <ExternalLink size={16} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab, leaves UltimateHealth)</span>
-            </a>
-          ) : null}
-
-          <div
-            role="note"
-            aria-label="Disclaimer"
-            className="mt-10 rounded-2xl border-l-4 border-teal-600 bg-teal-600/5 p-5 text-sm leading-relaxed text-slate-700 dark:border-teal-400 dark:bg-teal-400/5 dark:text-slate-300"
-          >
-            <strong className="mb-1 block font-bold text-slate-900 dark:text-white">
-              Disclaimer
-            </strong>
-            {HEALTH_RESOURCES_DISCLAIMER}
+              <div
+                role="note"
+                aria-label="Disclaimer"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-teal-600 bg-teal-50/50 dark:bg-teal-950/20 p-5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+              >
+                <strong className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                  Disclaimer
+                </strong>
+                {HEALTH_RESOURCES_DISCLAIMER}
+              </div>
+            </aside>
           </div>
-        </section>
+        </div>
 
         <Footer />
       </main>

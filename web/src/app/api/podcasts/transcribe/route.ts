@@ -209,7 +209,7 @@ export async function POST(request: NextRequest) {
       }
 
       // Download audio binary with size validation
-      const audioRes = await fetch(resolvedAudio, { redirect: "error" });
+      const audioRes = await fetch(resolvedAudio, { redirect: "follow" });
       if (!audioRes.ok) {
         throw new Error(`Failed to download audio file: ${audioRes.statusText}`);
       }

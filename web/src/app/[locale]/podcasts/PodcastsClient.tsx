@@ -27,6 +27,7 @@ import PodcastCard from "@/components/podcasts/PodcastCard";
 import EpisodeCard from "@/components/podcasts/EpisodeCard";
 import GlobalAudioPlayer from "@/components/podcasts/GlobalAudioPlayer";
 import { fetchPublishedPodcasts, fetchPodcastEpisodes } from "@/lib/podcast-api";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 
 interface PodcastsClientProps {
   initialPodcasts?: PodcastData[];
@@ -134,13 +135,25 @@ export default function PodcastsClient({
       .filter((p) => {
         if (selectedEpisodeId && p.episode_id !== selectedEpisodeId) return false;
         if (selectedCategory !== "All") {
-          const cat = (p.category || "").toLowerCase();
           const target = selectedCategory.toLowerCase();
+          const stemMap: Record<string, string[]> = {
+            "mental wellness": ["mental", "wellness", "anxiety", "stress", "depression"],
+            "cardiology": ["cardio", "heart", "blood pressure", "hypertension"],
+            "pulmonology": ["pulmo", "lung", "respiratory", "asthma", "copd"],
+            "sleep medicine": ["sleep", "insomnia", "apnea"],
+            "gastroenterology": ["gastro", "gut", "digest", "liver"],
+            "nutrition": ["nutrition", "diet", "food", "pediatric nutrition"],
+            "nephrology": ["nephro", "kidney", "renal"],
+            "orthopedics": ["ortho", "bone", "joint", "muscle"],
+          };
+          const keywords = stemMap[target] || [target];
+          const cat = (p.category || "").toLowerCase();
           const hasTag = (p.tags || []).some((t) => {
-            const n = typeof t === "string" ? t : t.name || "";
-            return n.toLowerCase().includes(target);
+            const n = (typeof t === "string" ? t : t.name || "").toLowerCase();
+            return keywords.some((kw) => n.includes(kw));
           });
-          if (!cat.includes(target) && !hasTag) return false;
+          const catMatches = keywords.some((kw) => cat.includes(kw));
+          if (!catMatches && !hasTag) return false;
         }
         if (selectedLanguage !== "all") {
           const lang = (p.language || "en-IN").toLowerCase();
@@ -162,11 +175,32 @@ export default function PodcastsClient({
   }, [podcasts, selectedEpisodeId, selectedCategory, selectedLanguage, debouncedQuery, sortOrder]);
 
   const filteredEpisodes = useMemo(() => {
-    if (!debouncedQuery) return episodes;
-    return episodes.filter((ep) =>
+    // Merge any series referenced by live podcasts (e.g. "Foundations of the Future")
+    const map = new Map<string, PodcastEpisode>();
+    for (const ep of episodes) {
+      map.set(ep._id || ep.id || ep.name, ep);
+    }
+    for (const p of podcasts) {
+      const epId = typeof p.episode_id === "object" && p.episode_id ? (p.episode_id as { _id?: string; name?: string })._id : p.episode_id;
+      const epName = typeof p.episode_id === "object" && p.episode_id ? (p.episode_id as { name?: string }).name : undefined;
+      if (epId && !map.has(String(epId))) {
+        map.set(String(epId), {
+          _id: String(epId),
+          id: String(epId),
+          name: epName || "Health Episode Series",
+          description: p.description || "Curated audio guides exploring clinically verified health practices.",
+          podcasts_count: podcasts.filter((x) => (typeof x.episode_id === "object" && x.episode_id ? (x.episode_id as { _id?: string })._id : x.episode_id) === epId).length,
+          podcastsCount: podcasts.filter((x) => (typeof x.episode_id === "object" && x.episode_id ? (x.episode_id as { _id?: string })._id : x.episode_id) === epId).length,
+          cover_image: p.cover_image,
+        });
+      }
+    }
+    const merged = Array.from(map.values());
+    if (!debouncedQuery) return merged;
+    return merged.filter((ep) =>
       ep.name.toLowerCase().includes(debouncedQuery) || ep.description.toLowerCase().includes(debouncedQuery)
     );
-  }, [episodes, debouncedQuery]);
+  }, [episodes, podcasts, debouncedQuery]);
 
   const activeEpisodeObj = useMemo(() =>
     selectedEpisodeId ? episodes.find((ep) => ep._id === selectedEpisodeId || ep.id === selectedEpisodeId) || null : null,
@@ -913,6 +947,14 @@ export default function PodcastsClient({
           onPlayPause={() => setIsPlaying(!isPlaying)}
           onClose={() => { setIsPlaying(false); setCurrentPodcast(null); }}
           locale={locale}
+        />
+
+        {/* ── Healthcare Awareness / Public Health Ad Slot ── */}
+        <HealthcareAdSlot
+          placement="health-awareness"
+          variant="banner"
+          locale={locale}
+          className="my-8"
         />
 
         <Footer />

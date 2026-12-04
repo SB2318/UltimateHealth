@@ -1,10 +1,13 @@
 export default function PodcastDetailLoading() {
   const S = ({ className }: { className: string }) => (
-    <div className={`animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700 ${className}`} />
+    <div
+      className={`animate-pulse rounded-lg ${className}`}
+      style={{ background: "var(--explorer-surface-hover, #e2e8f0)" }}
+    />
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen" style={{ background: "var(--explorer-bg, #f8fafc)" }}>
 
       {/* ── Sticky header skeleton — matches real 60px header ── */}
       <div className="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm h-[60px]">

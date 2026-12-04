@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Heart, Shield, Sparkles, BookOpen, ArrowRight, Clock, Globe2, User } from 'lucide-react';
 import { withBasePath } from '@/lib/basePath';
 import MoumitaMemorialModal from './MoumitaMemorialModal';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 
 export default function PurposeSection() {
   const t = useTranslations('purpose');
@@ -300,6 +301,9 @@ export default function PurposeSection() {
             </div>
           </div>
         </div>
+
+        {/* ── Centralized Ad / Public Health Slot 2 (above 3-column pillars) ── */}
+        <HealthcareAdSlot placement="purpose-pillar-slot" variant="banner" locale={locale} className="mb-12 !px-0 !py-0" />
 
         {/* 3-column pillar cards */}
         <div

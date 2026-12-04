@@ -9,22 +9,25 @@ import {
   resolvePlacementState,
 } from "@/lib/health-resources-helpers.mjs";
 import HealthResourceCard from "./HealthResourceCard";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 
 interface ResourcePlacementProps {
   placement: string;
   locale?: string;
+  variant?: "banner" | "sidebar" | "compact" | "card";
 }
 
 /**
- * Ad-slot fallback placement. Fetches its resources from the internal
- * /api/health-resources proxy (avoids browser CORS); the backend
- * endpoints do not exist yet, so the designed outcome today is the
- * static fallback card linking to the directory — never a blank slot,
- * never fake resource data, never a layout shift (fixed min-height).
+ * Ad-slot fallback placement.
+ * When the backend placement API provides dedicated resources, it displays them.
+ * When in fallback mode (no dedicated backend placement), it seamlessly renders
+ * HealthcareAdSlot which displays approved healthcare partner ads or randomly
+ * rotates verified Public Health Resources — never a blank slot, never layout shift.
  */
 export default function ResourcePlacement({
   placement,
   locale = "en",
+  variant,
 }: ResourcePlacementProps) {
   const [resources, setResources] = useState<HealthResource[] | null>(null);
   const [error, setError] = useState(false);
@@ -70,12 +73,13 @@ export default function ResourcePlacement({
         aria-busy="true"
         className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
       >
-        <div className="min-h-[220px] animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
+        <div className="min-h-[200px] animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
       </section>
     );
   }
 
-  if (state === "list") {
+  // If backend returns a dedicated placement list of resources, render the list
+  if (state === "list" && resources && resources.length > 0) {
     return (
       <section
         aria-label="Public health resources"
@@ -94,7 +98,7 @@ export default function ResourcePlacement({
           </Link>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {(resources ?? []).map((resource) => (
+          {resources.map((resource) => (
             <HealthResourceCard
               key={resource.id}
               resource={resource}
@@ -106,31 +110,13 @@ export default function ResourcePlacement({
     );
   }
 
+  // Fallback state: delegate directly to HealthcareAdSlot which shows approved ad
+  // or dynamically rotates verified Public Health Resources!
   return (
-    <section
-      aria-label="Public health resources"
-      className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
-    >
-      <div className="min-h-[220px] rounded-2xl border border-teal-600/20 bg-teal-600/5 p-6 dark:border-teal-400/20 dark:bg-teal-400/5 sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
-          Public Health Resources
-        </p>
-        <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-          Trusted public health guidance, in one place
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Explore government and verified public health resources — helplines,
-          official guidance, and support services — curated for everyone.
-        </p>
-        <Link
-          href={`/${locale}/health-resources`}
-          aria-label="Learn more about Public Health Resources"
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-500 dark:hover:bg-teal-600"
-        >
-          Learn more about Public Health
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </div>
-    </section>
+    <HealthcareAdSlot
+      placement={placement}
+      variant={variant}
+      locale={locale}
+    />
   );
 }

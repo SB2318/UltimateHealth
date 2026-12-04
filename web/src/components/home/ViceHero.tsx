@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { BookOpen, Download, Play, Heart } from 'lucide-react';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 
 export default function Hero() {
   const tHero = useTranslations('hero');
+  const locale = useLocale();
 
   const triggerTour = () => {
     try {
@@ -205,6 +207,9 @@ export default function Hero() {
             {tHero('androidApp')}
           </a>
         </div>
+
+        {/* ── Centralized Ad / Public Health Slot 1 (below Hero CTAs) ── */}
+        <HealthcareAdSlot placement="hero-cta-slot" variant="banner" locale={locale} className="mb-10 !px-0 !py-0" />
 
         {/* Stats — adaptive theme-aware palette */}
         <div style={{

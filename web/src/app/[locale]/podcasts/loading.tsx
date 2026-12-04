@@ -1,11 +1,14 @@
 export default function PodcastsLoading() {
-  // Shimmer block shorthand
+  // Shimmer block shorthand — uses site theme variables so OS dark mode never flashes black in light theme
   const S = ({ className }: { className: string }) => (
-    <div className={`animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700 ${className}`} />
+    <div
+      className={`animate-pulse rounded-lg ${className}`}
+      style={{ background: "var(--explorer-surface-hover, #e2e8f0)" }}
+    />
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen" style={{ background: "var(--explorer-bg, #f8fafc)" }}>
 
       {/* ── Hero skeleton — matches real: paddingTop 130px ── */}
       <section className="border-b border-slate-200 dark:border-slate-800 pb-20"
@@ -27,15 +30,15 @@ export default function PodcastsLoading() {
           <div className="flex flex-wrap justify-center gap-2 mb-9">
             {[100, 140, 118].map((w, i) => (
               <div key={i}
-                className="animate-pulse rounded-full bg-slate-200 dark:bg-slate-700 h-8"
-                style={{ width: `${w}px` }}
+                className="animate-pulse rounded-full h-8"
+                style={{ width: `${w}px`, background: "var(--explorer-surface-hover, #e2e8f0)" }}
               />
             ))}
           </div>
 
           {/* Search bar */}
-          <div className="animate-pulse rounded-full bg-slate-200 dark:bg-slate-700 h-13 w-full max-w-[640px]"
-            style={{ height: "52px" }} />
+          <div className="animate-pulse rounded-full h-13 w-full max-w-[640px]"
+            style={{ height: "52px", background: "var(--explorer-surface-hover, #e2e8f0)" }} />
         </div>
       </section>
 
@@ -49,13 +52,16 @@ export default function PodcastsLoading() {
         </div>
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-7 flex flex-col gap-3">
+        <div
+          className="rounded-2xl p-5 mb-7 flex flex-col gap-3"
+          style={{ background: "var(--explorer-surface, #ffffff)", border: "1px solid var(--explorer-border, #e2e8f0)" }}
+        >
           {/* Category pills */}
           <div className="flex flex-wrap gap-2">
             {[80, 110, 90, 130, 100, 110, 85, 120].map((w, i) => (
               <div key={i}
-                className="animate-pulse rounded-full bg-slate-200 dark:bg-slate-700 h-8"
-                style={{ width: `${w}px` }}
+                className="animate-pulse rounded-full h-8"
+                style={{ width: `${w}px`, background: "var(--explorer-surface-hover, #e2e8f0)" }}
               />
             ))}
           </div>
@@ -63,8 +69,8 @@ export default function PodcastsLoading() {
           <div className="flex flex-wrap gap-2">
             {[110, 80, 75, 70, 70].map((w, i) => (
               <div key={i}
-                className="animate-pulse rounded-full bg-slate-200 dark:bg-slate-700 h-8"
-                style={{ width: `${w}px` }}
+                className="animate-pulse rounded-full h-8"
+                style={{ width: `${w}px`, background: "var(--explorer-surface-hover, #e2e8f0)" }}
               />
             ))}
           </div>
@@ -81,9 +87,10 @@ export default function PodcastsLoading() {
           style={{ gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))" }}>
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+              className="rounded-2xl overflow-hidden"
+              style={{ background: "var(--explorer-surface, #ffffff)", border: "1px solid var(--explorer-border, #e2e8f0)" }}>
               {/* Cover 16/9 */}
-              <div className="animate-pulse bg-slate-200 dark:bg-slate-700" style={{ aspectRatio: "16/9" }} />
+              <div className="animate-pulse" style={{ aspectRatio: "16/9", background: "var(--explorer-surface-hover, #e2e8f0)" }} />
               <div className="p-5 flex flex-col gap-2.5">
                 <S className="h-3.5 w-3/5" />
                 <S className="h-5 w-4/5" />

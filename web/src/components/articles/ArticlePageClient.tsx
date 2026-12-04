@@ -21,6 +21,7 @@ import { useArticleSpeech } from "@/hooks/use-article-speech";
 import ListenTriggerButton from "./listen/ListenTriggerButton";
 import ArticleAudioPlayer from "./listen/ArticleAudioPlayer";
 import ResourcePlacement from "@/components/health-resources/ResourcePlacement";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 import { ModeToggle } from "@/components/mode-toggle";
 import DOMPurify from "isomorphic-dompurify";
 
@@ -401,8 +402,9 @@ export default function ArticlePageClient({
             {/* ── Table of Contents (only for structured content) ── */}
             {!htmlContent && (
               <aside className="hidden lg:block lg:w-[250px] print:hidden mt-8">
-                <div className="sticky top-[var(--article-sticky-header-height)] max-h-[calc(100vh-var(--article-sticky-header-height))] overflow-y-auto pr-2">
+                <div className="sticky top-[var(--article-sticky-header-height)] max-h-[calc(100vh-var(--article-sticky-header-height))] overflow-y-auto pr-2 flex flex-col gap-6">
                   <TableOfContents content={article.content} />
+                  <HealthcareAdSlot placement="article-sidebar" variant="sidebar" locale={currentLocale} />
                 </div>
               </aside>
             )}
