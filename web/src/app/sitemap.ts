@@ -67,6 +67,7 @@ async function fetchDynamicArticles(): Promise<{ id: string; lastModified: Date 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticSections = [
     { path: "", changeFrequency: "daily" as const, priority: 1.0 },
+    { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/articles", changeFrequency: "daily" as const, priority: 0.9 },
     { path: "/medical-glossary", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/our-contributors", changeFrequency: "weekly" as const, priority: 0.7 },

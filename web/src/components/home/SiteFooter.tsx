@@ -15,6 +15,7 @@ import NewsletterForm from "./NewsletterForm";
 /** Site footer — static apart from the newsletter form island. */
 export default function SiteFooter({ locale = "en" }: { locale?: string }) {
   const homeUrl = `/${locale}`;
+  const aboutUrl = `/${locale}/about`;
   const featuresUrl = "#what-we-do";
   const programsUrl = "#programs";
   const contactUrl = "#contact";
@@ -63,6 +64,7 @@ export default function SiteFooter({ locale = "en" }: { locale?: string }) {
         <div className="footer-links-col">
           <h3>Quick Links</h3>
           <Link href={homeUrl}>Home</Link>
+          <Link href={aboutUrl}>About Us</Link>
           <a href={featuresUrl}>Features</a>
           <a href={programsUrl}>Programs</a>
           <a href={contactUrl}>Contact</a>

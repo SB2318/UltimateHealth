@@ -20,17 +20,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const alternates = getHreflangAlternates('/hipaa');
 
   return {
-    title: 'HIPAA Compliance & Notice of Privacy Practices',
+    title: 'Privacy & Data Protection Practices (HIPAA Alignment)',
     description:
-      'Learn how UltimateHealth safeguards your Personal Health Logs and Care Team doctor interactions with HIPAA-compliant encryption, access controls, and patient rights.',
+      'Clarifies how HIPAA applies to UltimateHealth, our legal status (non-Covered Entity / educational platform), and the privacy and security safeguards implemented across the platform.',
     alternates: {
       canonical,
       languages: alternates,
     },
     openGraph: {
-      title: `HIPAA Compliance & Notice of Privacy Practices | ${BRAND_NAME}`,
+      title: `Privacy & Data Protection Practices | ${BRAND_NAME}`,
       description:
-        'Technical safeguards, Care Team privacy, and patient rights governing personal health logs and doctor interactions on UltimateHealth.',
+        'Legal status clarification on US HIPAA applicability, plus implemented encryption, access controls, and zero-tracking privacy safeguards on UltimateHealth.',
       url: canonical,
       siteName: BRAND_NAME,
       locale: locale,
@@ -40,15 +40,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: `${FULL_SITE_URL}/icon1.png`,
           width: 512,
           height: 512,
-          alt: `${BRAND_NAME} HIPAA Compliance`,
+          alt: `${BRAND_NAME} Privacy & Data Protection Practices`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `HIPAA Compliance & Notice of Privacy Practices | ${BRAND_NAME}`,
+      title: `Privacy & Data Protection Practices | ${BRAND_NAME}`,
       description:
-        'Safeguarding patient personal logs and Care Team clinician interactions under HIPAA security and privacy rules.',
+        'Clarification on HIPAA applicability and implemented privacy, encryption, and access-control practices on UltimateHealth.',
       images: [`${FULL_SITE_URL}/icon1.png`],
     },
   };

@@ -264,6 +264,7 @@ test("web/src/app/sitemap.ts configures dynamic XML sitemap with 9 locales and a
 
   assert.ok(content.includes("SUPPORTED_LOCALES"));
   assert.ok(content.includes("getHreflangAlternates"));
+  assert.ok(content.includes("/about"));
   assert.ok(content.includes("/articles"));
   assert.ok(content.includes("/medical-glossary"));
   assert.ok(content.includes("/our-contributors"));
@@ -306,6 +307,7 @@ for (const route of PRIVATE_ROUTES) {
 // ─── 5. Server Component & Structured Data Integrity on Public Pages ─────────
 
 const PUBLIC_PAGES = [
+  { dir: "about", clientFile: "AboutExploreActions.tsx" },
   { dir: "medical-glossary", clientFile: "MedicalGlossaryClient.tsx" },
   { dir: "our-contributors", clientFile: "OurContributorsClient.tsx" },
   { dir: "podcasts", clientFile: "PodcastsClient.tsx" },
@@ -419,4 +421,64 @@ test("buildHomeFaqJsonLd produces valid FAQPage schema prioritizing Dr. Moumita 
   const homeContent = read(homePath);
   assert.ok(homeContent.includes("buildHomeFaqJsonLd"));
   assert.ok(homeContent.includes("FaqSection"));
+});
+
+test("About page integrates navbar link, verified stats, full locale translations, and CTAs", () => {
+  const headerPath = join(WEB_DIR, "src/components/home/SiteHeader.tsx");
+  const headerContent = read(headerPath);
+  assert.ok(headerContent.includes("/about"), "SiteHeader must link to /about");
+  assert.ok(headerContent.includes('tNav("about")'), "SiteHeader must render nav.about label");
+
+  const enMessagesPath = join(WEB_DIR, "messages/en.json");
+  const enMessages = JSON.parse(read(enMessagesPath));
+  assert.equal(enMessages.nav.about, "About");
+  assert.equal(enMessages.about.statUsersValue, "100+");
+  assert.equal(enMessages.about.statArticlesValue, "100+");
+  assert.ok(
+    !JSON.stringify(enMessages.about).includes("50K+"),
+    "About page must not display unverified 50K+ user count"
+  );
+
+  // Verify every supported locale has nav.about and full translated about keys
+  const expectedAboutKeys = Object.keys(enMessages.about);
+  for (const locale of SUPPORTED_LOCALES) {
+    const localeMessagesPath = join(WEB_DIR, `messages/${locale}.json`);
+    assert.ok(existsSync(localeMessagesPath), `Missing messages/${locale}.json`);
+    const localeMessages = JSON.parse(read(localeMessagesPath));
+    assert.ok(localeMessages.nav?.about, `Missing nav.about for ${locale}`);
+    assert.ok(localeMessages.about, `Missing about namespace for ${locale}`);
+    for (const key of expectedAboutKeys) {
+      assert.ok(
+        typeof localeMessages.about[key] === "string" && localeMessages.about[key].length > 0,
+        `Missing about.${key} for locale ${locale}`
+      );
+    }
+  }
+
+  const aboutPagePath = join(APP_DIR, "[locale]/about/page.tsx");
+  const aboutPageContent = read(aboutPagePath);
+  assert.ok(aboutPageContent.includes("getTranslations"), "About page must use server getTranslations");
+  assert.ok(aboutPageContent.includes("/tribute"), "About page must link to Stories Beyond Headlines tribute");
+  assert.ok(aboutPageContent.includes("/hipaa"), "About page must link to privacy practices page");
+  assert.ok(aboutPageContent.includes("/access-control"), "About page must link moderation policy to public /access-control");
+  assert.ok(!aboutPageContent.includes("/admin-agreement"), "About page must not link moderation policy to private /admin-agreement");
+  assert.ok(aboutPageContent.includes("/contribute"), "About page must link to /contribute");
+  assert.ok(
+    aboutPageContent.includes("/apps") && aboutPageContent.includes("play.google.com"),
+    "About page must link to app download / apps page"
+  );
+
+  // Verify AboutExploreActions dispatches only the single canonical modal event
+  const exploreActionsPath = join(APP_DIR, "[locale]/about/AboutExploreActions.tsx");
+  const exploreActionsContent = read(exploreActionsPath);
+  assert.ok(exploreActionsContent.includes("open-explore-platform-modal"));
+  assert.ok(!exploreActionsContent.includes("'open-explore-platform'"));
+  assert.ok(!exploreActionsContent.includes("open-uh-tour"));
+
+  // Verify HIPAA wording accuracy and /hipaa legal-status clarification
+  assert.ok(!enMessages.about.privacyAction.includes("HIPAA"));
+  const hipaaClientPath = join(APP_DIR, "[locale]/hipaa/HipaaClient.tsx");
+  const hipaaClientContent = read(hipaaClientPath);
+  assert.ok(hipaaClientContent.includes("Covered Entity"));
+  assert.ok(hipaaClientContent.includes("Business Associate"));
 });

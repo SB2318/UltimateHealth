@@ -24,6 +24,7 @@ export const Footer = () => {
   const currentLocale = segments.find((s) => knownLocales.includes(s)) || 'en'
 
   const homeUrl = `/${currentLocale}`
+  const aboutUrl = `/${currentLocale}/about`
   const featuresUrl = `/${currentLocale}#features`
   const programsUrl = `/${currentLocale}#programs`
   const contactUrl = `/${currentLocale}#contact`
@@ -216,6 +217,7 @@ export const Footer = () => {
         <div className="footer-links-col">
           <h3>Quick Links</h3>
           <Link href={homeUrl}>Home</Link>
+          <Link href={aboutUrl}>About Us</Link>
           <a href={featuresUrl}>Features</a>
           <a href={programsUrl}>Programs</a>
           <a href={contactUrl}>Contact</a>

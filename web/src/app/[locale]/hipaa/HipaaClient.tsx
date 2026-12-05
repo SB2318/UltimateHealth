@@ -65,7 +65,7 @@ export default function HipaaClient() {
               }}
             >
               <ShieldCheck size={16} />
-              <span>HIPAA Compliance &amp; Notice of Privacy Practices</span>
+              <span>Privacy &amp; Data Protection Practices (HIPAA Alignment)</span>
             </div>
             <h1
               style={{
@@ -76,7 +76,7 @@ export default function HipaaClient() {
                 marginBottom: '16px',
               }}
             >
-              Safeguarding Your Health Data &amp; Care Team Privacy
+              Safeguarding Your Health Data &amp; Platform Privacy
             </h1>
             <p
               style={{
@@ -87,9 +87,9 @@ export default function HipaaClient() {
                 lineHeight: 1.6,
               }}
             >
-              How UltimateHealth protects your Personal Health Logs and Care Team doctor interactions
-              in strict compliance with the Health Insurance Portability and Accountability Act (HIPAA)
-              and federal privacy standards.
+              An accurate overview of whether US HIPAA law applies to UltimateHealth, our role as an
+              open-source educational platform, and the technical privacy and data-protection safeguards
+              implemented across our services.
             </p>
           </div>
         </section>
@@ -102,6 +102,38 @@ export default function HipaaClient() {
             padding: '40px 24px 80px',
           }}
         >
+          {/* Applicability & Legal Status Clarification */}
+          <div
+            style={{
+              padding: '22px 24px',
+              borderRadius: '16px',
+              border: '1px solid #fcd34d',
+              background: '#fffbeb',
+              display: 'flex',
+              gap: '16px',
+              alignItems: 'flex-start',
+              marginBottom: '24px',
+            }}
+          >
+            <AlertTriangle size={24} style={{ color: '#b45309', flexShrink: 0, marginTop: '2px' }} />
+            <div>
+              <h2 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 700, color: '#78350f' }}>
+                HIPAA Applicability &amp; Legal Status
+              </h2>
+              <ul style={{ paddingLeft: '18px', margin: 0, fontSize: '14px', color: '#451a03', lineHeight: 1.65 }}>
+                <li>
+                  <strong>Does HIPAA apply?</strong> HIPAA (Health Insurance Portability and Accountability Act) is a United States federal healthcare privacy law governing US Covered Entities and their Business Associates. UltimateHealth (<code>ultimatehealth.blog</code>) is an open-source educational and community wellness platform, so general usage is <strong>not</strong> governed by US HIPAA statutory compliance.
+                </li>
+                <li>
+                  <strong>Covered Entity / Business Associate status:</strong> UltimateHealth is <strong>not</strong> a HIPAA Covered Entity (healthcare provider, health plan, or clearinghouse) and does <strong>not</strong> act as a Business Associate unless a separate, written Business Associate Agreement (BAA) is explicitly executed with a covered organization.
+                </li>
+                <li>
+                  <strong>Implemented practices:</strong> Even where HIPAA does not legally apply, we model our engineering controls on healthcare privacy best practices — zero behavioral tracking, essential cookies only, TLS 1.3 transport encryption, role-based access control, audit logging, and user-controlled data deletion.
+                </li>
+              </ul>
+            </div>
+          </div>
+
           {/* Quick Notice Banner */}
           <div
             style={{
@@ -118,12 +150,12 @@ export default function HipaaClient() {
             <Lock size={24} style={{ color: '#4f46e5', flexShrink: 0, marginTop: '2px' }} />
             <div>
               <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 700, color: '#1e1b4b' }}>
-                Your Health Information is Protected
+                How Data Protection Works in Practice
               </h3>
               <p style={{ margin: 0, fontSize: '14px', color: '#334155', lineHeight: 1.5 }}>
-                Whether you record blood pressure, log symptoms, or consult with doctors in your
-                Care Team, your health data is classified as Electronic Protected Health Information (ePHI)
-                and guarded with end-to-end encryption, strict role-based access, and immutable audit logging.
+                When you use personal wellness logs or optional Care Team features, sensitive entries are
+                protected with TLS 1.3 encryption in transit, AES-256 field-level encryption where configured,
+                role-based access boundaries, and audit logging — with zero third-party ad tracking or data resale.
               </p>
             </div>
           </div>
@@ -263,7 +295,7 @@ export default function HipaaClient() {
               }}
             >
               <Database size={24} style={{ color: '#6366f1' }} />
-              Technical Safeguards (45 CFR § 164.312)
+              Technical Safeguards (Aligned with 45 CFR § 164.312)
             </h2>
             <div
               style={{
@@ -332,7 +364,7 @@ export default function HipaaClient() {
               }}
             >
               <FileCheck2 size={24} style={{ color: '#0284c7' }} />
-              Your Rights Under the HIPAA Privacy Rule
+              User Privacy &amp; Data Rights (HIPAA-Aligned)
             </h2>
             <div style={{ display: 'grid', gap: '14px', color: '#475569', fontSize: '14px', lineHeight: 1.6 }}>
               <div style={{ padding: '12px 16px', background: '#f1f5f9', borderRadius: '10px' }}>
