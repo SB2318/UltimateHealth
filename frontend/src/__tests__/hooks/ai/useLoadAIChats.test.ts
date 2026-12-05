@@ -6,6 +6,10 @@ import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 jest.mock('axios');
+jest.mock('@/src/lib/api/authAxios', () => {
+  const axios = require('axios');
+  return { __esModule: true, default: axios };
+});
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 jest.mock('@/src/store/hooks', () => ({

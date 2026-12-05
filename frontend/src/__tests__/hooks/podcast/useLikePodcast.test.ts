@@ -72,6 +72,7 @@ describe('useLikePodcast', () => {
     expect(mockedAxios.post).toHaveBeenCalledWith(
       expect.stringContaining('like'),
       {podcast_id: 'p2'},
+      expect.objectContaining({signal: expect.any(Object)}),
     );
   });
 });

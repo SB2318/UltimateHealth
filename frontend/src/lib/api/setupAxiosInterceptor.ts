@@ -131,50 +131,46 @@ const handleError = async (error: any) => {
   const originalRequest = error?.config;
   const isRefreshRequest = (originalRequest?.url ?? '').includes('/user/refreshToken');
 
-  if (
-    error?.response?.status === 401 &&
-    !isAuthAttemptEndpoint(error) &&
-    !isRefreshRequest &&
-    originalRequest &&
-    !originalRequest._retry
-  ) {
-    if (isRefreshing) {
-      return new Promise<string>((resolve, reject) => {
-        failedQueue.push({ resolve, reject });
-      }).then((newToken) => {
-        originalRequest.headers = originalRequest.headers ?? {};
-        originalRequest.headers.Authorization = `Bearer ${newToken}`;
-        return axios(originalRequest);
-      });
-    }
-
-    originalRequest._retry = true;
-    isRefreshing = true;
-
-    try {
-      const storedToken = await secureRetrieveItem(SECURE_KEYS.USER_TOKEN);
-      if (storedToken) {
-        const refreshRes = await axios.post(REFRESH_TOKEN_API, {
-          refreshToken: storedToken,
-        });
-        const newToken =
-          refreshRes?.data?.token ??
-          refreshRes?.data?.accessToken ??
-          refreshRes?.data?.refreshToken;
-
-        if (newToken) {
-          await secureStoreItem(SECURE_KEYS.USER_TOKEN, newToken);
-          store.dispatch(setUserToken(newToken));
-          processQueue(null, newToken);
+  if (error?.response?.status === 401 && !isAuthAttemptEndpoint(error)) {
+    if (!isRefreshRequest && originalRequest && !originalRequest._retry) {
+      if (isRefreshing) {
+        return new Promise<string>((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        }).then((newToken) => {
           originalRequest.headers = originalRequest.headers ?? {};
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return axios(originalRequest);
-        }
+        });
       }
-    } catch (refreshError) {
-      processQueue(refreshError, null);
-    } finally {
-      isRefreshing = false;
+
+      originalRequest._retry = true;
+      isRefreshing = true;
+
+      try {
+        const storedToken = await secureRetrieveItem(SECURE_KEYS.USER_TOKEN);
+        if (storedToken) {
+          const refreshRes = await axios.post(REFRESH_TOKEN_API, {
+            refreshToken: storedToken,
+          });
+          const newToken =
+            refreshRes?.data?.token ??
+            refreshRes?.data?.accessToken ??
+            refreshRes?.data?.refreshToken;
+
+          if (newToken) {
+            await secureStoreItem(SECURE_KEYS.USER_TOKEN, newToken);
+            store.dispatch(setUserToken(newToken));
+            processQueue(null, newToken);
+            originalRequest.headers = originalRequest.headers ?? {};
+            originalRequest.headers.Authorization = `Bearer ${newToken}`;
+            return axios(originalRequest);
+          }
+        }
+      } catch (refreshError) {
+        processQueue(refreshError, null);
+      } finally {
+        isRefreshing = false;
+      }
     }
 
     try {

@@ -51,12 +51,12 @@ describe('Localization Framework (i18n)', () => {
     expect(t('nonexistent.nested.key')).toBe('nonexistent.nested.key');
   });
 
-  it('supports all 13 official web Indian languages', () => {
+  it('supports all 14 configured languages', () => {
     const list = i18n.getSupportedLanguages();
-    expect(list.length).toBe(13);
+    expect(list.length).toBe(14);
     const codes = list.map(l => l.code);
     expect(codes).toEqual([
-      'en', 'hi', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'or', 'as', 'ur',
+      'en', 'hi', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'or', 'as', 'ur', 'es',
     ]);
   });
 });

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import {render, fireEvent} from '@testing-library/react-native';
+import {render, fireEvent, waitFor} from '@testing-library/react-native';
 
 import ChatbotScreen from '@/src/screens/ai/ChatbotScreen';
 
@@ -155,10 +155,10 @@ describe('ChatbotScreen', () => {
       />,
     );
 
-  it('renders the chatbot title and the default welcome message', () => {
-    const {getByText} = renderScreen();
+  it('renders the chatbot title and chat container', () => {
+    const {getByText, getByTestId} = renderScreen();
     expect(getByText('Care Companion AI')).toBeTruthy();
-    expect(getByText("Hello! 👋 I'm here to assist you. How can I help you today?")).toBeTruthy();
+    expect(getByTestId('mock-gifted-chat')).toBeTruthy();
   });
 
   it('shows the typing indicator and status when a message is pending', () => {

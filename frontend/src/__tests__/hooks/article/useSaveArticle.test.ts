@@ -62,6 +62,7 @@ describe('useSaveArticle', () => {
     expect(mockedAxios.post).toHaveBeenCalledWith(
       expect.stringContaining('saveArticle'), 
       {article_id: 3},
+      expect.objectContaining({signal: expect.any(Object)}),
     );
   });
 });
