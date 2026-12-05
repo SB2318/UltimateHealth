@@ -17,13 +17,11 @@ export const useGetImprovementContent = ({
   return useQuery({
     queryKey: ['get-improvement-content', recordId, articleRecordId],
     queryFn: async () => {
-      let url = '';
-
+      const params = new URLSearchParams({ articleRecordId: articleRecordId ?? '' });
       if (recordId) {
-        url = `${GET_IMPROVEMENT_CONTENT}?articleRecordId=${articleRecordId}`;
-      } else {
-        url = `${GET_IMPROVEMENT_CONTENT}?recordid=${recordId}&articleRecordId=${articleRecordId}`;
+        params.append('recordid', recordId);
       }
+      const url = `${GET_IMPROVEMENT_CONTENT}?${params.toString()}`;
 
       const response = await axios.get(url);
 
