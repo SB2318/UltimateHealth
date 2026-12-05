@@ -7,7 +7,13 @@ import {
   API_REQUEST_TIMEOUT_MS,
   API_TIMEOUT_ERROR_MESSAGE,
 } from './ApiTimeout';
-import {SECURE_KEYS, secureRetrieveItem} from '../storage/SecureStorageUtils';
+import {
+  SECURE_KEYS,
+  secureRetrieveItem,
+  secureStoreItem,
+} from '../storage/SecureStorageUtils';
+import { REFRESH_TOKEN_API } from './APIUtils';
+import { setUserToken } from '../../store/userSlice';
 import {
   awaitPendingSessionTeardown,
   teardownExpiredSession,
@@ -24,6 +30,22 @@ import {enqueueOfflineWrite} from './offlineQueue';
  * session starts (i.e., after a successful login).
  */
 let sessionExpiredNotified = false;
+let isRefreshing = false;
+let failedQueue: Array<{
+  resolve: (token: string) => void;
+  reject: (err: unknown) => void;
+}> = [];
+
+const processQueue = (err: unknown, token: string | null = null) => {
+  failedQueue.forEach(({ resolve, reject }) => {
+    if (err) {
+      reject(err);
+    } else if (token) {
+      resolve(token);
+    }
+  });
+  failedQueue = [];
+};
 
 /**
  * Module-scoped interceptor IDs.
@@ -106,7 +128,55 @@ const handleError = async (error: any) => {
   // means the submitted credentials were wrong — not that the session expired.
   // Only tear down the session when a 401 rejects an authenticated request
   // against a protected resource.
-  if (error?.response?.status === 401 && !isAuthAttemptEndpoint(error)) {
+  const originalRequest = error?.config;
+  const isRefreshRequest = (originalRequest?.url ?? '').includes('/user/refreshToken');
+
+  if (
+    error?.response?.status === 401 &&
+    !isAuthAttemptEndpoint(error) &&
+    !isRefreshRequest &&
+    originalRequest &&
+    !originalRequest._retry
+  ) {
+    if (isRefreshing) {
+      return new Promise<string>((resolve, reject) => {
+        failedQueue.push({ resolve, reject });
+      }).then((newToken) => {
+        originalRequest.headers = originalRequest.headers ?? {};
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+        return axios(originalRequest);
+      });
+    }
+
+    originalRequest._retry = true;
+    isRefreshing = true;
+
+    try {
+      const storedToken = await secureRetrieveItem(SECURE_KEYS.USER_TOKEN);
+      if (storedToken) {
+        const refreshRes = await axios.post(REFRESH_TOKEN_API, {
+          refreshToken: storedToken,
+        });
+        const newToken =
+          refreshRes?.data?.token ??
+          refreshRes?.data?.accessToken ??
+          refreshRes?.data?.refreshToken;
+
+        if (newToken) {
+          await secureStoreItem(SECURE_KEYS.USER_TOKEN, newToken);
+          store.dispatch(setUserToken(newToken));
+          processQueue(null, newToken);
+          originalRequest.headers = originalRequest.headers ?? {};
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return axios(originalRequest);
+        }
+      }
+    } catch (refreshError) {
+      processQueue(refreshError, null);
+    } finally {
+      isRefreshing = false;
+    }
+
     try {
       await teardownExpiredSession();
     } catch (teardownError) {

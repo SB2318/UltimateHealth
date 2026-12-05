@@ -121,6 +121,26 @@ const ArticleCard = ({
       : false,
   );
 
+  useEffect(() => {
+    setIsLiked(
+      item.likedUsers
+        ? item.likedUsers.some(
+            it =>
+              (it._id && it._id.toString() === user_id) ||
+              it.toString() === user_id,
+          )
+        : false,
+    );
+    setLikeCount(item.likedUsers ? item.likedUsers.length : 0);
+    setRepostCount(item.repostUsers ? item.repostUsers.length : 0);
+    setSaved(Boolean(item.savedUsers && item.savedUsers.includes(user_id)));
+    setReposted(
+      item.repostUsers
+        ? item.repostUsers.some(u => u.toString() === user_id)
+        : false,
+    );
+  }, [item.likedUsers, item.savedUsers, item.repostUsers, user_id]);
+
   const {mutate: likeMutation, isPending: likeMutationPending} = useLikeArticle(
     Number(item._id),
   );
