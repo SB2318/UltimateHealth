@@ -13,7 +13,7 @@ import {
   secureStoreItem,
 } from '../storage/SecureStorageUtils';
 import { REFRESH_TOKEN_API } from './APIUtils';
-import { setUserToken } from '../../store/userSlice';
+import { setUserToken } from '../../store/UserSlice';
 import {
   awaitPendingSessionTeardown,
   teardownExpiredSession,
