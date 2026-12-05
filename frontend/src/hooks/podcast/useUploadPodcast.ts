@@ -35,7 +35,7 @@ export const useUploadPodcast = (): UseMutationResult<
         title: title,
         description: description,
         tags: tags,
-        article_id: null,
+        article_id: article_id ?? null,
         audio_url: audio_url,
         cover_image: cover_image,
         duration: duration,
