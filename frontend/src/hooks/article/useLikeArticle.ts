@@ -1,3 +1,4 @@
+import {useRef} from 'react';
 import axios from 'axios';
 import {useMutation, UseMutationResult} from '@tanstack/react-query';
 import {useAppSelector} from '../../store/hooks';
@@ -14,6 +15,7 @@ export const useLikeArticle = (
   },
   AxiosError, void> => {
   const isGuest = useAppSelector((state: any) => state.user.isGuest);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   return useMutation({
     mutationKey: ['update-like-status', articleId],
@@ -22,9 +24,19 @@ export const useLikeArticle = (
       if (isGuest) {
         return Promise.reject(new Error('Guest cannot like articles'));
       }
-      const res = await axios.post(LIKE_ARTICLE, {
-        article_id: articleId,
-      });
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      const res = await axios.post(
+        LIKE_ARTICLE,
+        {
+          article_id: articleId,
+        },
+        {
+          signal: controller.signal,
+        },
+      );
 
       return res.data.data as {
         article: ArticleData;

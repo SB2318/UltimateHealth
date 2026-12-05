@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useMutation, UseMutationResult } from "@tanstack/react-query";
 import axios from "axios";
 import { FOLLOW_USER } from "../../lib/api/APIUtils";
@@ -9,15 +10,23 @@ export const useUpdateFollowStatus = (): UseMutationResult<
  AxiosError,
  string
 >=>{
+    const abortControllerRef = useRef<AbortController | null>(null);
+
     return useMutation({
     mutationKey: ['update-follow-status'],
 
     mutationFn: async (userid: string) => {
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
 
       const res = await axios.post(
         FOLLOW_USER,
         {
           followUserId: userid,
+        },
+        {
+          signal: controller.signal,
         },
       );
 
@@ -33,15 +42,23 @@ export const useUpdateFollowStatusByArticle = (): UseMutationResult<
  AxiosError,
  string
 >=>{
+    const abortControllerRef = useRef<AbortController | null>(null);
+
     return useMutation({
     mutationKey: ['update-follow-status'],
 
     mutationFn: async (articleId: string) => {
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
 
       const res = await axios.post(
         FOLLOW_USER,
         {
           articleId: articleId,
+        },
+        {
+          signal: controller.signal,
         },
       );
       console.log("followStatus", res.data);
