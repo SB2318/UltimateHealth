@@ -14,8 +14,6 @@ interface AboutExploreActionsProps {
 export default function AboutExploreActions({ label }: AboutExploreActionsProps) {
   const openTour = () => {
     window.dispatchEvent(new CustomEvent('open-explore-platform-modal'));
-    window.dispatchEvent(new CustomEvent('open-explore-platform'));
-    window.dispatchEvent(new CustomEvent('open-uh-tour'));
   };
 
   return (

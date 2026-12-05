@@ -459,10 +459,26 @@ test("About page integrates navbar link, verified stats, full locale translation
   const aboutPageContent = read(aboutPagePath);
   assert.ok(aboutPageContent.includes("getTranslations"), "About page must use server getTranslations");
   assert.ok(aboutPageContent.includes("/tribute"), "About page must link to Stories Beyond Headlines tribute");
-  assert.ok(aboutPageContent.includes("/hipaa"), "About page must link to HIPAA / privacy notice");
+  assert.ok(aboutPageContent.includes("/hipaa"), "About page must link to privacy practices page");
+  assert.ok(aboutPageContent.includes("/access-control"), "About page must link moderation policy to public /access-control");
+  assert.ok(!aboutPageContent.includes("/admin-agreement"), "About page must not link moderation policy to private /admin-agreement");
   assert.ok(aboutPageContent.includes("/contribute"), "About page must link to /contribute");
   assert.ok(
     aboutPageContent.includes("/apps") && aboutPageContent.includes("play.google.com"),
     "About page must link to app download / apps page"
   );
+
+  // Verify AboutExploreActions dispatches only the single canonical modal event
+  const exploreActionsPath = join(APP_DIR, "[locale]/about/AboutExploreActions.tsx");
+  const exploreActionsContent = read(exploreActionsPath);
+  assert.ok(exploreActionsContent.includes("open-explore-platform-modal"));
+  assert.ok(!exploreActionsContent.includes("'open-explore-platform'"));
+  assert.ok(!exploreActionsContent.includes("open-uh-tour"));
+
+  // Verify HIPAA wording accuracy and /hipaa legal-status clarification
+  assert.ok(!enMessages.about.privacyAction.includes("HIPAA"));
+  const hipaaClientPath = join(APP_DIR, "[locale]/hipaa/HipaaClient.tsx");
+  const hipaaClientContent = read(hipaaClientPath);
+  assert.ok(hipaaClientContent.includes("Covered Entity"));
+  assert.ok(hipaaClientContent.includes("Business Associate"));
 });

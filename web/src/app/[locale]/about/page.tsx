@@ -202,7 +202,7 @@ export default async function AboutPage({ params }: PageProps) {
       title: t('featureModerationTitle'),
       tag: t('featureModerationTag'),
       description: t('featureModerationDesc'),
-      href: `/${locale}/admin-agreement`,
+      href: `/${locale}/access-control`,
       actionLabel: t('featureModerationAction'),
       icon: Stethoscope,
     },
