@@ -307,7 +307,7 @@ for (const route of PRIVATE_ROUTES) {
 // ─── 5. Server Component & Structured Data Integrity on Public Pages ─────────
 
 const PUBLIC_PAGES = [
-  { dir: "about", clientFile: "AboutClient.tsx" },
+  { dir: "about", clientFile: "AboutExploreActions.tsx" },
   { dir: "medical-glossary", clientFile: "MedicalGlossaryClient.tsx" },
   { dir: "our-contributors", clientFile: "OurContributorsClient.tsx" },
   { dir: "podcasts", clientFile: "PodcastsClient.tsx" },
@@ -423,7 +423,7 @@ test("buildHomeFaqJsonLd produces valid FAQPage schema prioritizing Dr. Moumita 
   assert.ok(homeContent.includes("FaqSection"));
 });
 
-test("About page integrates navbar link, stats snapshot, and CTAs", () => {
+test("About page integrates navbar link, verified stats, full locale translations, and CTAs", () => {
   const headerPath = join(WEB_DIR, "src/components/home/SiteHeader.tsx");
   const headerContent = read(headerPath);
   assert.ok(headerContent.includes("/about"), "SiteHeader must link to /about");
@@ -432,14 +432,37 @@ test("About page integrates navbar link, stats snapshot, and CTAs", () => {
   const enMessagesPath = join(WEB_DIR, "messages/en.json");
   const enMessages = JSON.parse(read(enMessagesPath));
   assert.equal(enMessages.nav.about, "About");
-  assert.equal(enMessages.about.statUsersValue, "50K+");
+  assert.equal(enMessages.about.statUsersValue, "100+");
   assert.equal(enMessages.about.statArticlesValue, "100+");
-
-  const aboutClientPath = join(APP_DIR, "[locale]/about/AboutClient.tsx");
-  const aboutClientContent = read(aboutClientPath);
-  assert.ok(aboutClientContent.includes("/contribute"), "AboutClient must link to /contribute");
   assert.ok(
-    aboutClientContent.includes("/apps") && aboutClientContent.includes("play.google.com"),
-    "AboutClient must link to app download / apps page"
+    !JSON.stringify(enMessages.about).includes("50K+"),
+    "About page must not display unverified 50K+ user count"
+  );
+
+  // Verify every supported locale has nav.about and full translated about keys
+  const expectedAboutKeys = Object.keys(enMessages.about);
+  for (const locale of SUPPORTED_LOCALES) {
+    const localeMessagesPath = join(WEB_DIR, `messages/${locale}.json`);
+    assert.ok(existsSync(localeMessagesPath), `Missing messages/${locale}.json`);
+    const localeMessages = JSON.parse(read(localeMessagesPath));
+    assert.ok(localeMessages.nav?.about, `Missing nav.about for ${locale}`);
+    assert.ok(localeMessages.about, `Missing about namespace for ${locale}`);
+    for (const key of expectedAboutKeys) {
+      assert.ok(
+        typeof localeMessages.about[key] === "string" && localeMessages.about[key].length > 0,
+        `Missing about.${key} for locale ${locale}`
+      );
+    }
+  }
+
+  const aboutPagePath = join(APP_DIR, "[locale]/about/page.tsx");
+  const aboutPageContent = read(aboutPagePath);
+  assert.ok(aboutPageContent.includes("getTranslations"), "About page must use server getTranslations");
+  assert.ok(aboutPageContent.includes("/tribute"), "About page must link to Stories Beyond Headlines tribute");
+  assert.ok(aboutPageContent.includes("/hipaa"), "About page must link to HIPAA / privacy notice");
+  assert.ok(aboutPageContent.includes("/contribute"), "About page must link to /contribute");
+  assert.ok(
+    aboutPageContent.includes("/apps") && aboutPageContent.includes("play.google.com"),
+    "About page must link to app download / apps page"
   );
 });
