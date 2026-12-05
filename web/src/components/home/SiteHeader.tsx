@@ -28,12 +28,14 @@ export default function SiteHeader({ tracking_id }: { tracking_id?: string[] }) 
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const aboutHref = `/${locale}/about`;
   const articlesHref = `/${locale}/articles`;
   const podcastsHref = `/${locale}/podcasts`;
   const glossaryHref = `/${locale}/medical-glossary`;
   const contributeHref = `/${locale}/contribute`;
   const appsHref = `/${locale}/apps`;
   
+  const isAbout = pathname.includes("/about");
   const isArticles = pathname.includes("/articles");
   const isPodcasts = pathname.includes("/podcasts");
   const isGlossary = pathname.includes("/medical-glossary");
@@ -42,7 +44,7 @@ export default function SiteHeader({ tracking_id }: { tracking_id?: string[] }) 
     pathname.includes("/contribute") ||
     pathname.includes("/our-contributors") ||
     pathname.includes("/contributors");
-  const isHome = !isArticles && !isPodcasts && !isGlossary && !isContribute && !isApps ;
+  const isHome = !isAbout && !isArticles && !isPodcasts && !isGlossary && !isContribute && !isApps ;
 
   // ── Scroll listener ──
   useEffect(() => {
@@ -122,10 +124,20 @@ export default function SiteHeader({ tracking_id }: { tracking_id?: string[] }) 
             display: "flex",
             alignItems: "center",
             flex: 1,
-            marginLeft: "clamp(24px, 3.8vw, 60px)",
-            gap: "clamp(12px, 1.8vw, 30px)",
+            marginLeft: "clamp(16px, 2.2vw, 38px)",
+            gap: "clamp(8px, 1.2vw, 22px)",
           }}
         >
+          <li>
+            <Link
+              href={aboutHref}
+              className={`nav-link-item${isAbout ? " active" : ""}`}
+              aria-current={isAbout ? "page" : undefined}
+            >
+              <i className="fas fa-circle-info nav-item-icon" aria-hidden="true" />
+              <span className="nav-item-text">{tNav("about")}</span>
+            </Link>
+          </li>
           <li>
             <Link
               href={`/${locale}#purpose`}
@@ -224,6 +236,13 @@ export default function SiteHeader({ tracking_id }: { tracking_id?: string[] }) 
 
       {/* Mobile Menu Drawer */}
       <nav className={`mobile-nav${mobileMenuOpen ? " open" : ""}`}>
+        <Link
+          href={aboutHref}
+          className={isAbout ? "active" : undefined}
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          {tNav("about")}
+        </Link>
         <Link href={`/${locale}#purpose`} onClick={(e) => handleScrollTo("purpose", e)}>
           {tNav("purpose")}
         </Link>

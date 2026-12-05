@@ -264,6 +264,7 @@ test("web/src/app/sitemap.ts configures dynamic XML sitemap with 9 locales and a
 
   assert.ok(content.includes("SUPPORTED_LOCALES"));
   assert.ok(content.includes("getHreflangAlternates"));
+  assert.ok(content.includes("/about"));
   assert.ok(content.includes("/articles"));
   assert.ok(content.includes("/medical-glossary"));
   assert.ok(content.includes("/our-contributors"));
@@ -306,6 +307,7 @@ for (const route of PRIVATE_ROUTES) {
 // ─── 5. Server Component & Structured Data Integrity on Public Pages ─────────
 
 const PUBLIC_PAGES = [
+  { dir: "about", clientFile: "AboutClient.tsx" },
   { dir: "medical-glossary", clientFile: "MedicalGlossaryClient.tsx" },
   { dir: "our-contributors", clientFile: "OurContributorsClient.tsx" },
   { dir: "podcasts", clientFile: "PodcastsClient.tsx" },
@@ -419,4 +421,25 @@ test("buildHomeFaqJsonLd produces valid FAQPage schema prioritizing Dr. Moumita 
   const homeContent = read(homePath);
   assert.ok(homeContent.includes("buildHomeFaqJsonLd"));
   assert.ok(homeContent.includes("FaqSection"));
+});
+
+test("About page integrates navbar link, stats snapshot, and CTAs", () => {
+  const headerPath = join(WEB_DIR, "src/components/home/SiteHeader.tsx");
+  const headerContent = read(headerPath);
+  assert.ok(headerContent.includes("/about"), "SiteHeader must link to /about");
+  assert.ok(headerContent.includes('tNav("about")'), "SiteHeader must render nav.about label");
+
+  const enMessagesPath = join(WEB_DIR, "messages/en.json");
+  const enMessages = JSON.parse(read(enMessagesPath));
+  assert.equal(enMessages.nav.about, "About");
+  assert.equal(enMessages.about.statUsersValue, "50K+");
+  assert.equal(enMessages.about.statArticlesValue, "100+");
+
+  const aboutClientPath = join(APP_DIR, "[locale]/about/AboutClient.tsx");
+  const aboutClientContent = read(aboutClientPath);
+  assert.ok(aboutClientContent.includes("/contribute"), "AboutClient must link to /contribute");
+  assert.ok(
+    aboutClientContent.includes("/apps") && aboutClientContent.includes("play.google.com"),
+    "AboutClient must link to app download / apps page"
+  );
 });
