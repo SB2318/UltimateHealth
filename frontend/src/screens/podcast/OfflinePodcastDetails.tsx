@@ -63,7 +63,7 @@ export default function OfflinePodcastDetail({
 
   const player = useAudioPlayer(audioUri);
 
-  const {mutate: likePodcast} = useLikePodcast();
+  const {mutate: likePodcast, isPending: likePodcastPending} = useLikePodcast();
 
   useEffect(() => {
     if (!player) return;
@@ -147,6 +147,10 @@ export default function OfflinePodcastDetail({
         text: 'Liking requires an internet connection',
         duration: Snackbar.LENGTH_SHORT,
       });
+      return;
+    }
+
+    if (likePodcastPending) {
       return;
     }
 
