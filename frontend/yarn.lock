@@ -2074,17 +2074,17 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
-"@lottiefiles/dotlottie-react@^0.19.4":
-  version "0.19.16"
-  resolved "https://registry.yarnpkg.com/@lottiefiles/dotlottie-react/-/dotlottie-react-0.19.16.tgz#439b7079b5fa74968e7c55cbbf555817736078c7"
-  integrity sha512-kf+v6tGn726XoAw6wAZb9JgVko6j+d6ppbBfe4vHlp3fjqmXoSfJt2bvxRMc6yG75c/atg8/H1uRmsViEESEeQ==
+"@lottiefiles/dotlottie-react@^0.22.3":
+  version "0.22.3"
+  resolved "https://registry.yarnpkg.com/@lottiefiles/dotlottie-react/-/dotlottie-react-0.22.3.tgz#90eaba21a9cceced9170165513ab62d6dbf463c2"
+  integrity sha512-TBcQsb7FqprGEKsn8D1w+HGINz9t8LAz1wgcYVej4I964SbwzDPxnuCoGV/c8WIdIxn/XAmDRzSXQljSRpOtsA==
   dependencies:
-    "@lottiefiles/dotlottie-web" "0.80.0"
+    "@lottiefiles/dotlottie-web" "0.83.2"
 
-"@lottiefiles/dotlottie-web@0.80.0":
-  version "0.80.0"
-  resolved "https://registry.yarnpkg.com/@lottiefiles/dotlottie-web/-/dotlottie-web-0.80.0.tgz#de475ceef9789e980f5c38368639b9d4f6038dec"
-  integrity sha512-M00APgOJfP6xPZ3kAzZAUNATxluFiMU0wD3asp6HQSXDX8qLzSDh/Jmqbo0H7+WcqfpQkN8WYBu3aOzm2y/b4g==
+"@lottiefiles/dotlottie-web@0.83.2":
+  version "0.83.2"
+  resolved "https://registry.yarnpkg.com/@lottiefiles/dotlottie-web/-/dotlottie-web-0.83.2.tgz#6e8afa73d04c1a7457d1ee5e2376290e4792dcbd"
+  integrity sha512-MMI4RVcFtB5Vjv9mwbP8oWsSqy4N7GO2P+jwHVLo4GjbYAdR4Z7seK3rR7YefpcfayWrsQogaORMBzv6YFWntQ==
 
 "@napi-rs/wasm-runtime@^1.1.6":
   version "1.2.7"
