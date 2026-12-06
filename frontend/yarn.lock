@@ -5498,7 +5498,7 @@ date-fns@^4.1.0:
   resolved "https://registry.yarnpkg.com/date-fns/-/date-fns-4.4.0.tgz#806539edf45c616b2b76b5f78b88c56ed3c7e036"
   integrity sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==
 
-dayjs@^1.11.21:
+dayjs@^1.11.23:
   version "1.11.23"
   resolved "https://registry.yarnpkg.com/dayjs/-/dayjs-1.11.23.tgz#b0a363506dde5f36cf5075e42ebe8115165a8c79"
   integrity sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==
@@ -9885,16 +9885,16 @@ react-native-gifted-charts@^1.4.77:
   dependencies:
     gifted-charts-core "0.1.83"
 
-react-native-gifted-chat@^3.3.3:
-  version "3.4.2"
-  resolved "https://registry.yarnpkg.com/react-native-gifted-chat/-/react-native-gifted-chat-3.4.2.tgz#44423444342fa3cd222959ffead0709e482ac07d"
-  integrity sha512-UL2ZgEOOV0qsxuFis7FmLDwzYhlhAjHeAQzOgLaYGFXj2pJ8kUNgvPRIelf8BTTSsR4+jYcWRe5Vw1CjfwbSLQ==
+react-native-gifted-chat@^3.6.0:
+  version "3.6.0"
+  resolved "https://registry.yarnpkg.com/react-native-gifted-chat/-/react-native-gifted-chat-3.6.0.tgz#846628f0b9be21acd1be20210657d1f4b5545863"
+  integrity sha512-iNVUHghv2VoAxJ9aZ17W/ZbMMW5+I86VBHXAA0ppLyZqMO8wE/d0XKCCjd6pm5TpUJHL1t3pbfGHPuYw6Hv3lQ==
   dependencies:
     "@expo/react-native-action-sheet" "^4.1.1"
     "@types/lodash.isequal" "^4.5.8"
-    dayjs "^1.11.21"
+    dayjs "^1.11.23"
     lodash.isequal "^4.5.0"
-    react-native-zoom-reanimated "^1.5.4"
+    react-native-zoom-reanimated "^1.6.1"
 
 react-native-html-to-pdf@^1.3.0:
   version "1.3.0"
@@ -10057,10 +10057,10 @@ react-native-worklets@0.10.1:
     convert-source-map "^2.0.0"
     semver "^7.7.4"
 
-react-native-zoom-reanimated@^1.5.4:
-  version "1.6.1"
-  resolved "https://registry.yarnpkg.com/react-native-zoom-reanimated/-/react-native-zoom-reanimated-1.6.1.tgz#153efd52071b544194e94a09933a875317440f60"
-  integrity sha512-7sofwCfbM41I7444k6ORrI0sCMY0ty+bengvx71KU2SNUlj0rxfVYE+mCf0A3KzRL2LjOJLiwSQ3F1gQWz/I3g==
+react-native-zoom-reanimated@^1.6.1:
+  version "1.7.0"
+  resolved "https://registry.yarnpkg.com/react-native-zoom-reanimated/-/react-native-zoom-reanimated-1.7.0.tgz#24e1a54e6b03d31c24d4c509f920a3dd3beee6c3"
+  integrity sha512-nuXr36dz6vPAKrNxgETySSVV8IpW+cleu5vc26hmtxtATTSUyPI12mVim/GEBBptBqs3yHfBJe5az/gnfOK0NA==
 
 react-native@0.86.2:
   version "0.86.2"
