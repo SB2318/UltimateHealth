@@ -132,6 +132,8 @@ const handleError = async (error: any) => {
   const isRefreshRequest = (originalRequest?.url ?? '').includes('/user/refreshToken');
 
   if (error?.response?.status === 401 && !isAuthAttemptEndpoint(error)) {
+    const hadActiveSession = Boolean(store.getState().user.user_token);
+
     if (!isRefreshRequest && originalRequest && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise<string>((resolve, reject) => {
@@ -180,8 +182,9 @@ const handleError = async (error: any) => {
       console.error('Failed to clear the expired session safely:', teardownError);
     }
 
-    // Notify once to avoid alert/toast spam if multiple calls fail simultaneously.
-    if (!sessionExpiredNotified) {
+    // Notify once to avoid alert/toast spam if multiple calls fail simultaneously,
+    // and only when the user actually had an active session (not on fresh launch).
+    if (hadActiveSession && !sessionExpiredNotified) {
       sessionExpiredNotified = true;
       const message =
         'Your session has expired. You are now browsing as a guest.';

@@ -385,7 +385,7 @@ useEffect(() => {
   if (!player) return;
 
   let isCancelled = false;
-  const hasInteracted = isPlaying || currentTime > 0;
+  const hasInteracted = playing || (player.currentTime ?? 0) > 0;
 
   const checkResume = async () => {
     if (isCancelled || hasInteracted) return;
