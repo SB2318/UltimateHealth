@@ -8313,10 +8313,10 @@ loose-envify@^1.0.0, loose-envify@^1.4.0:
   dependencies:
     js-tokens "^3.0.0 || ^4.0.0"
 
-lottie-react-native@^7.3.4:
-  version "7.5.0"
-  resolved "https://registry.yarnpkg.com/lottie-react-native/-/lottie-react-native-7.5.0.tgz#4722f2ad3740735a81ffafe6380312844abfcb9a"
-  integrity sha512-pT9JdskrRpsdBWGUTdPIQfdY+AoJHvp9F392kfNW4ucjoTfa7Y46iv0wQ/AXmzVN+4SzXjwtXeQM/nMKNd2+jg==
+lottie-react-native@^7.5.1:
+  version "7.5.1"
+  resolved "https://registry.yarnpkg.com/lottie-react-native/-/lottie-react-native-7.5.1.tgz#3d5d0461dcd564629935b3e930cb21a33e973228"
+  integrity sha512-HNEk3HvDRPLmBqMdZEvnvmUTXI0dAt82Ot+0BUPRTrYYw9TuAAZ4Xb4VinwjBOSuHXA2cpEZxJXENZ1VVa0RGQ==
 
 lower-case@^2.0.2:
   version "2.0.2"
