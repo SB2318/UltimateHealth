@@ -118,9 +118,27 @@ const NotificationPreferencesScreen = ({
       return;
     }
 
-    const payload = (categories ?? []).filter(cat =>
-      selectedIds.includes(cat._id),
-    );
+    const existingClusters =
+      preferencesData?.preferences?.contentClusters ||
+      preferencesData?.contentClusters ||
+      [];
+    const categoryMap = new Map<string, Category>();
+    if (Array.isArray(existingClusters)) {
+      existingClusters.forEach((cluster: Category) => {
+        if (cluster?._id) {
+          categoryMap.set(cluster._id, cluster);
+        }
+      });
+    }
+    (categories ?? []).forEach((cat: Category) => {
+      if (cat?._id) {
+        categoryMap.set(cat._id, cat);
+      }
+    });
+
+    const payload = selectedIds
+      .map(id => categoryMap.get(id))
+      .filter((cat): cat is Category => Boolean(cat));
 
     updatePreferences(
       {contentClusters: payload},

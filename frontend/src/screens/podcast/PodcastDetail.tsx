@@ -385,11 +385,13 @@ useEffect(() => {
   if (!player) return;
 
   let isCancelled = false;
+  const hasInteracted = isPlaying || currentTime > 0;
 
   const checkResume = async () => {
+    if (isCancelled || hasInteracted) return;
     const saved = await getPlaybackPosition(trackId);
 
-    if (!isCancelled && saved && saved.position > 5) {
+    if (!isCancelled && !hasInteracted && saved && saved.position > 5) {
       Alert.alert(
         'Resume Podcast',
         `Do you want to resume from ${formatSecTime(saved.position)}?`,
