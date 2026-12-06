@@ -52,6 +52,8 @@ import {wp} from '../../lib/ui/Metric';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
 import {useGetSinglePodcastDetails} from '../../hooks/podcast/useGetSinglePodcastDetails';
 
+const MAX_COMMENT_LENGTH = 500;
+
 const PodcastDiscussion = ({
   navigation,
   route,
@@ -558,6 +560,7 @@ const PodcastDiscussion = ({
                 placeholder="Add a comment..."
                 placeholderTextColor="#9CA3AF"
                 multiline
+                maxLength={MAX_COMMENT_LENGTH}
                 accessibilityRole="text"
                 accessibilityLabel={
                   editMode
@@ -570,6 +573,21 @@ const PodcastDiscussion = ({
                     : 'Enter your comment. You can mention users with the at symbol'
                 }
               />
+
+              <Text
+                style={{
+                  fontSize: 12,
+                  alignSelf: 'flex-end',
+                  marginTop: 4,
+                  color:
+                    newComment.length >= MAX_COMMENT_LENGTH
+                      ? '#EF4444'
+                      : newComment.length >= 450
+                        ? '#F59E0B'
+                        : '#6B7280',
+                }}>
+                {newComment.length} / {MAX_COMMENT_LENGTH}
+              </Text>
 
               {/* Submit Button */}
               {newComment.length > 0 && (
