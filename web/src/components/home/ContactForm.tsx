@@ -220,10 +220,10 @@ export default function ContactForm() {
           className={`dark-input dark-textarea${contactMessageError ? " input-error" : ""}`}
           placeholder="Your Message *"
           required
-          maxLength={1500}
+          maxLength={1000}
           value={contactMessage}
           onChange={(e) => {
-            setContactMessage(e.target.value);
+            setContactMessage(e.target.value.slice(0, 1000));
             if (contactMessageError && e.target.value.trim()) setContactMessageError("");
           }}
           onBlur={() => {
@@ -233,11 +233,27 @@ export default function ContactForm() {
           aria-invalid={Boolean(contactMessageError)}
         ></textarea>
       </div>
-      {contactMessageError && (
-        <p id="contact-message-error" className="contact-error-msg" style={{ marginTop: "-8px", marginBottom: "4px" }}>
-          <i className="fas fa-exclamation-circle"></i> {contactMessageError}
-        </p>
-      )}
+      <div className="flex items-center justify-between gap-2" style={{ marginTop: "-6px", marginBottom: "6px" }}>
+        <div>
+          {contactMessageError && (
+            <p id="contact-message-error" className="contact-error-msg" style={{ margin: 0 }}>
+              <i className="fas fa-exclamation-circle"></i> {contactMessageError}
+            </p>
+          )}
+        </div>
+        <span
+          className={`text-xs font-mono ${
+            contactMessage.length >= 1000
+              ? "text-rose-500 font-semibold"
+              : contactMessage.length >= 900
+              ? "text-amber-500 font-medium"
+              : "text-slate-500 dark:text-slate-400"
+          }`}
+          aria-live="polite"
+        >
+          {contactMessage.length} / 1000
+        </span>
+      </div>
 
       {contactStatus === "error" && (
         <p className="contact-error-msg">
@@ -245,7 +261,21 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button type="submit" className="dark-submit-btn" disabled={contactStatus === "sending"}>
+      <button
+        type="submit"
+        className={`dark-submit-btn ${
+          !contactName.trim() || !isValidEmail(contactEmail.trim()) || !contactSubject.trim() || !contactMessage.trim()
+            ? "opacity-50 cursor-not-allowed"
+            : ""
+        }`}
+        disabled={
+          contactStatus === "sending" ||
+          !contactName.trim() ||
+          !isValidEmail(contactEmail.trim()) ||
+          !contactSubject.trim() ||
+          !contactMessage.trim()
+        }
+      >
         {contactStatus === "sending" ? (
           <><i className="fas fa-spinner fa-spin"></i> Sending...</>
         ) : (

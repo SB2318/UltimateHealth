@@ -1713,6 +1713,7 @@ section#contact.contact-section > .container > p.center {
   padding: 13px 14px 13px 0;
   border: none;
   background: transparent;
+  color: #0f172a;
   font-size: 0.94rem;
   color: var(--text-dark);
   font-family: inherit;
