@@ -55,6 +55,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
+    icons: {
+      icon: `${BASE_PATH}/favicon.ico`,
+      apple: `${BASE_PATH}/apple-icon.png`,
+    },
     title: {
       default: `${BRAND_NAME} Blog — ${BRAND_MOTTO}`,
       template: `%s | ${BRAND_NAME} Blog`,

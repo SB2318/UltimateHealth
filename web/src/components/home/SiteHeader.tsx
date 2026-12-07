@@ -7,6 +7,7 @@ import { Play } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ModeToggle } from "@/components/mode-toggle";
+import { AccentThemePicker } from "@/components/accent-theme-picker";
 import { PageWrapper } from "@/components/layout";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 
@@ -214,12 +215,14 @@ export default function SiteHeader({ tracking_id }: { tracking_id?: string[] }) 
           {/* Tools & CTA */}
           <li style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
             <LanguageSwitcher />
+            <AccentThemePicker />
             <ModeToggle />
           </li>
         </ul>
 
         {/* Mobile Header Tools */}
         <div className="mobile-header-tools">
+          <AccentThemePicker />
           <ModeToggle />
         </div>
 
