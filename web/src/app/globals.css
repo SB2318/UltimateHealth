@@ -4654,3 +4654,66 @@ html.dark .article-html-content hr {
 }
 
 /* END EYE COMFORT & HEARTBEAT ANIMATION */
+
+
+/* Landing page card micro-interactions & reduced-motion support */
+.uh-card-capability,
+.uh-memorial-card,
+.contact-info-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.uh-card-capability:hover,
+.uh-memorial-card:hover,
+.contact-info-card:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.uh-card-capability:hover svg,
+.contact-info-card:hover .contact-info-icon {
+  transform: scale(1.1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-card-capability,
+  .uh-memorial-card,
+  .contact-info-card,
+  .uh-card-capability:hover,
+  .uh-memorial-card:hover,
+  .contact-info-card:hover,
+  .uh-card-capability:hover svg,
+  .contact-info-card:hover .contact-info-icon {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Dynamic Accent Color Theme Overrides (driven by AccentThemePicker) */
+html[data-accent] .nav-link-item.active,
+html[data-accent] .nav-link-item:hover,
+html[data-accent] .uh-section-label,
+html[data-accent] .text-\[\#0d9488\],
+html[data-accent] .text-teal-600,
+html[data-accent] .text-teal-700 {
+  color: var(--uh-accent, #0d9488) !important;
+}
+
+html[data-accent] .dark-submit-btn,
+html[data-accent] .bg-teal-600,
+html[data-accent] .bg-\[\#0d9488\] {
+  background-color: var(--uh-accent, #0d9488) !important;
+}
+
+html[data-accent] .dark-submit-btn:hover,
+html[data-accent] .hover\:bg-teal-700:hover {
+  background-color: var(--uh-accent-hover, #0f766e) !important;
+}
+
+html[data-accent] .border-l-teal-600 {
+  border-left-color: var(--uh-accent, #0d9488) !important;
+}
