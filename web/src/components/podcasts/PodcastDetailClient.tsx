@@ -17,6 +17,7 @@ import {
 import { withBasePath } from "@/lib/basePath";
 import PodcastCard from "./PodcastCard";
 import EpisodeNotesTranscript from "./EpisodeNotesTranscript";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 
 interface PodcastDetailClientProps {
   podcast: PodcastData;
@@ -574,6 +575,14 @@ export default function PodcastDetailClient({
             </div>
           </div>
 
+          {/* ── Ad Placement Above Description ── */}
+          <HealthcareAdSlot
+            placement="podcast-detail-banner"
+            variant="compact"
+            locale={locale}
+            className="mb-8"
+          />
+
           {/* ── Description Card ── */}
           <div style={{
             background: "var(--explorer-surface, #ffffff)",
@@ -677,6 +686,13 @@ export default function PodcastDetailClient({
             </div>
           )}
         </div>
+
+        <HealthcareAdSlot
+          placement="podcast-detail-footer"
+          variant="banner"
+          locale={locale}
+          className="my-6"
+        />
 
         <Footer />
       </main>

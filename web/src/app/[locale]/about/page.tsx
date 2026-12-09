@@ -27,6 +27,7 @@ import type { LucideIcon } from 'lucide-react';
 import SiteHeader from '@/components/home/SiteHeader';
 import { PageWrapper } from '@/components/layout';
 import { Footer } from '@/components/ui/footer';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 import AboutExploreActions from './AboutExploreActions';
 import {
   BRAND_NAME,
@@ -697,6 +698,13 @@ export default async function AboutPage({ params }: PageProps) {
             </div>
           </PageWrapper>
         </section>
+
+        <HealthcareAdSlot
+          placement="about-community-slot"
+          variant="banner"
+          locale={locale}
+          className="py-6!"
+        />
       </main>
       <Footer />
     </>
