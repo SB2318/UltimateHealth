@@ -28,6 +28,7 @@ import {
 
 import SiteHeader from '@/components/home/SiteHeader';
 import { Footer } from '@/components/ui/footer';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 
 interface ScreenshotDetail {
   id: string;
@@ -1273,6 +1274,12 @@ export default function AppsPageClient() {
           </div>
         </div>
       )}
+      <HealthcareAdSlot
+        placement="apps-directory-banner"
+        variant="banner"
+        locale={locale}
+        className="mt-8"
+      />
       </main>
       <Footer />
     </>

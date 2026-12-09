@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import MedicalGlossaryExplorer from './MedicalGlossaryExplorer';
 import SiteHeader from '@/components/home/SiteHeader';
 import { Footer } from '@/components/ui/footer';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 import type { LocalizedGlossaryEntry } from '@/lib/glossary-service';
 
 export default function MedicalGlossaryClient({
@@ -12,6 +13,7 @@ export default function MedicalGlossaryClient({
   initialEntries?: LocalizedGlossaryEntry[];
 }) {
   const t = useTranslations('glossary');
+  const locale = useLocale();
 
   return (
     <>
@@ -187,9 +189,22 @@ export default function MedicalGlossaryClient({
               padding: '0 16px',
             }}
           >
+            <HealthcareAdSlot
+              placement="glossary-directory-banner"
+              variant="compact"
+              locale={locale}
+              className="mb-8"
+            />
             <MedicalGlossaryExplorer initialEntries={initialEntries} />
           </div>
         </div>
+
+        <HealthcareAdSlot
+          placement="glossary-bottom-banner"
+          variant="banner"
+          locale={locale}
+          className="my-6"
+        />
 
         <Footer />
       </main>

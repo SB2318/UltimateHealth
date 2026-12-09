@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/layout';
 import { Footer } from '@/components/ui/footer';
+import HealthcareAdSlot from '@/components/ads/HealthcareAdSlot';
 
 const REPO_URL = 'https://github.com/SB2318/UltimateHealth';
 
@@ -539,6 +540,13 @@ export default function ContributeClient() {
             </div>
           </div>
         </section>
+
+        <HealthcareAdSlot
+          placement="contribute-banner"
+          variant="banner"
+          locale={locale}
+          className="my-6"
+        />
 
         <Footer />
       </main>

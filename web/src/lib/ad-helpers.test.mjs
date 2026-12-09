@@ -7,6 +7,8 @@ import {
   isValidHealthcareAd,
   pickRandomHealthResource,
   CURATED_FALLBACK_RESOURCES,
+  DEFAULT_AD_SLOT_CONFIG,
+  isAdSlotEnabled,
 } from "./ad-helpers.mjs";
 
 test("isValidDestinationUrl accepts legitimate HTTPS healthcare domains", () => {
@@ -96,4 +98,29 @@ test("pickRandomHealthResource picks valid resources deterministically with seed
   const emptyFallback = pickRandomHealthResource([]);
   assert.ok(emptyFallback);
   assert.ok(emptyFallback.title);
+});
+
+test("isAdSlotEnabled supports independent enable/disable per placement", () => {
+  assert.equal(isAdSlotEnabled("homepage-articles-slot"), true);
+  assert.equal(isAdSlotEnabled("articles-listing-banner"), true);
+  assert.equal(isAdSlotEnabled("podcast-detail-banner"), true);
+
+  // Prop-level toggle overrides config and env
+  assert.equal(isAdSlotEnabled("homepage-articles-slot", undefined, false), false);
+  assert.equal(isAdSlotEnabled("custom-slot", { "custom-slot": false }, true), true);
+
+  // Overrides map toggles single placement without affecting siblings
+  const overrides = { "articles-listing-banner": false };
+  assert.equal(isAdSlotEnabled("articles-listing-banner", overrides), false);
+  assert.equal(isAdSlotEnabled("articles-listing-in-feed", overrides), true);
+
+  // Empty/invalid placement names stay disabled
+  assert.equal(isAdSlotEnabled(""), false);
+  assert.equal(isAdSlotEnabled(null), false);
+
+  // Canonical placements exist in DEFAULT_AD_SLOT_CONFIG
+  assert.ok(DEFAULT_AD_SLOT_CONFIG["articles-listing-banner"]);
+  assert.ok(DEFAULT_AD_SLOT_CONFIG["podcasts-listing-banner"]);
+  assert.ok(DEFAULT_AD_SLOT_CONFIG["glossary-directory-banner"]);
+  assert.ok(DEFAULT_AD_SLOT_CONFIG["about-community-slot"]);
 });

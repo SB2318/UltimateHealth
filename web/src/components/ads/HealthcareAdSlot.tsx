@@ -4,8 +4,8 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { ExternalLink, ArrowRight, ShieldCheck, Sparkles, X } from "lucide-react";
 import type { HealthResource } from "@/types/health-resource";
-import type { HealthcareAdCampaign, AdSlotVariant } from "@/types/ad";
-import { getActiveCampaignForPlacement } from "@/lib/ad-campaigns";
+import type { HealthcareAdCampaign, HealthcareAdSlotProps } from "@/types/ad";
+import { getActiveCampaignForPlacement, isPlacementEnabled } from "@/lib/ad-campaigns";
 import { withBasePath } from "@/lib/basePath";
 import {
   pickRandomHealthResource,
@@ -16,18 +16,12 @@ import {
   buildExternalLinkProps,
 } from "@/lib/health-resources-helpers.mjs";
 
-interface HealthcareAdSlotProps {
-  placement: string;
-  variant?: AdSlotVariant;
-  locale?: string;
-  className?: string;
-}
-
 /**
  * HealthcareAdSlot — Minimal, professional display ad & public health fallback.
  *
  * User Control Features:
  * - Gives user the choice to remove/dismiss the ad anytime via [✕].
+ * - Supports independent enable/disable per placement via config, env, or prop.
  * - Automatically rotates and re-displays a fresh resource after a random interval (45–90s),
  *   or when the user scrolls away and re-enters the section.
  * - Minimal, unobtrusive layout with zero layout shift.
@@ -37,14 +31,20 @@ export default function HealthcareAdSlot({
   variant,
   locale = "en",
   className = "",
+  enabled,
 }: HealthcareAdSlotProps) {
+  const slotEnabled = isPlacementEnabled(placement, enabled);
   const isSidebar = variant === "sidebar" || placement.includes("sidebar");
+  const isCompactOrInFeed = variant === "compact" || variant === "in-feed";
+  const resolvedVariant = variant || (isSidebar ? "sidebar" : "banner");
   const containerRef = useRef<HTMLDivElement>(null);
   const resourcePoolRef = useRef<HealthResource[]>(CURATED_FALLBACK_RESOURCES);
   const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. Check for active direct healthcare partner campaign
-  const activeAd: HealthcareAdCampaign | null = getActiveCampaignForPlacement(placement);
+  const activeAd: HealthcareAdCampaign | null = slotEnabled
+    ? getActiveCampaignForPlacement(placement)
+    : null;
 
   // 2. Synchronous curated fallback resource (prevents any layout shift)
   const [selectedResource, setSelectedResource] = useState<HealthResource>(() =>
@@ -56,7 +56,7 @@ export default function HealthcareAdSlot({
 
   // 4. Dynamic pool fetch (rotates across live database resources)
   useEffect(() => {
-    if (activeAd) return;
+    if (!slotEnabled || activeAd) return;
 
     let isMounted = true;
 
@@ -83,7 +83,7 @@ export default function HealthcareAdSlot({
     return () => {
       isMounted = false;
     };
-  }, [placement, activeAd]);
+  }, [placement, activeAd, slotEnabled]);
 
   // 5. Dismissal logic: random interval re-appearance (45s - 90s)
   useEffect(() => {
@@ -110,7 +110,7 @@ export default function HealthcareAdSlot({
 
   // 6. Section Re-Entry detection: when user scrolls away and comes back, re-display
   useEffect(() => {
-    if (!isDismissed || !containerRef.current) return;
+    if (!slotEnabled || !isDismissed || !containerRef.current) return;
 
     let hasScrolledAway = false;
     const observer = new IntersectionObserver(
@@ -129,7 +129,12 @@ export default function HealthcareAdSlot({
 
     observer.observe(containerRef.current);
     return () => observer.disconnect();
-  }, [isDismissed]);
+  }, [isDismissed, slotEnabled]);
+
+  // Independent slot opt-out (enabled={false}, config override, or env flag)
+  if (!slotEnabled) {
+    return null;
+  }
 
   // When dismissed, render invisible anchor to detect section re-entry
   if (isDismissed) {
@@ -151,8 +156,10 @@ export default function HealthcareAdSlot({
       return (
         <aside
           ref={containerRef}
+          data-ad-placement={placement}
+          data-ad-variant={resolvedVariant}
           aria-label={`Sponsored: ${activeAd.partnerName}`}
-          className={`w-full rounded-xl border border-slate-200/80 dark:border-[#252538] bg-white dark:bg-[#11111d] p-3.5 shadow-2xs transition-all ${className}`}
+          className={`w-full min-h-[112px] rounded-xl border border-slate-200/80 dark:border-[#252538] bg-white dark:bg-[#11111d] p-3.5 shadow-2xs transition-all ${className}`}
         >
           <div className="flex items-center justify-between text-[10px] font-mono tracking-wider uppercase text-slate-400 mb-2">
             <span className="font-bold text-amber-600 dark:text-amber-400">Sponsored</span>
@@ -200,8 +207,10 @@ export default function HealthcareAdSlot({
     return (
       <aside
         ref={containerRef}
+        data-ad-placement={placement}
+        data-ad-variant={resolvedVariant}
         aria-label="Public health resource"
-        className={`w-full rounded-xl border border-slate-200/80 dark:border-[#252538] bg-slate-50/70 dark:bg-[#11111d] p-3.5 shadow-2xs transition-all ${className}`}
+        className={`w-full min-h-[112px] rounded-xl border border-slate-200/80 dark:border-[#252538] bg-slate-50/70 dark:bg-[#11111d] p-3.5 shadow-2xs transition-all ${className}`}
       >
         <div className="flex items-center justify-between text-[10px] font-mono tracking-wider uppercase text-slate-400 mb-1.5">
           <span className="font-semibold text-teal-700 dark:text-teal-400 flex items-center gap-1">
@@ -266,10 +275,20 @@ export default function HealthcareAdSlot({
     return (
       <section
         ref={containerRef}
+        data-ad-placement={placement}
+        data-ad-variant={resolvedVariant}
         aria-label={`Sponsored: ${activeAd.partnerName}`}
-        className={`w-full flex justify-center px-4 sm:px-6 py-4 ${className}`}
+        className={`w-full flex justify-center ${
+          isCompactOrInFeed ? "px-0 py-1" : "px-4 sm:px-6 py-4"
+        } ${className}`}
       >
-        <div className="relative mx-auto w-full max-w-[1100px] text-left rounded-2xl border border-amber-500/30 border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-50/70 via-white to-amber-50/30 dark:from-[#1b1710] dark:via-[#11111d] dark:to-[#16141c] p-5 sm:p-6 shadow-sm flex flex-col gap-4 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-6">
+        <div
+          className={`relative mx-auto w-full text-left border border-amber-500/30 border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-50/70 via-white to-amber-50/30 dark:from-[#1b1710] dark:via-[#11111d] dark:to-[#16141c] shadow-sm flex flex-col md:grid md:grid-cols-[1fr_auto] md:items-end ${
+            isCompactOrInFeed
+              ? "max-w-full rounded-xl p-4 sm:p-5 gap-3 md:gap-4 min-h-[84px]"
+              : "max-w-[1100px] rounded-2xl p-5 sm:p-6 gap-4 md:gap-6 min-h-[112px]"
+          }`}
+        >
           {/* Independent Top-Right Close Button */}
           <button
             type="button"
@@ -327,10 +346,20 @@ export default function HealthcareAdSlot({
   return (
     <section
       ref={containerRef}
+      data-ad-placement={placement}
+      data-ad-variant={resolvedVariant}
       aria-label="Public health resource"
-      className={`w-full flex justify-center px-4 sm:px-6 py-4 ${className}`}
+      className={`w-full flex justify-center ${
+        isCompactOrInFeed ? "px-0 py-1" : "px-4 sm:px-6 py-4"
+      } ${className}`}
     >
-      <div className="relative mx-auto w-full max-w-[1100px] text-left rounded-2xl border border-teal-600/25 border-l-4 border-l-teal-600 dark:border-teal-400/25 dark:border-l-teal-400 bg-gradient-to-r from-teal-50/80 via-white to-cyan-50/40 dark:from-[#0f1f24] dark:via-[#11111d] dark:to-[#121926] p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-teal-600/40 transition-all flex flex-col gap-4 md:grid md:grid-cols-[auto_1fr_auto] md:items-center md:gap-6">
+      <div
+        className={`relative mx-auto w-full text-left border border-teal-600/25 border-l-4 border-l-teal-600 dark:border-teal-400/25 dark:border-l-teal-400 bg-gradient-to-r from-teal-50/80 via-white to-cyan-50/40 dark:from-[#0f1f24] dark:via-[#11111d] dark:to-[#121926] shadow-sm hover:shadow-md hover:border-teal-600/40 transition-all flex flex-col md:grid md:grid-cols-[auto_1fr_auto] md:items-center ${
+          isCompactOrInFeed
+            ? "max-w-full rounded-xl p-4 sm:p-5 gap-3 md:gap-4 min-h-[84px]"
+            : "max-w-[1100px] rounded-2xl p-5 sm:p-6 gap-4 md:gap-6 min-h-[112px]"
+        }`}
+      >
         {/* Independent Top-Right Close Button */}
         <button
           type="button"
