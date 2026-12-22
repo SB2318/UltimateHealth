@@ -3,7 +3,7 @@ import { KARIMUL_HAQUE_EDITORIAL } from "./karimul-haque-editorial";
 
 type LocalizedMeta = Pick<
   FullEditorialData,
-  "title" | "subtitle" | "location" | "category" | "recognition" | "editorialNote" | "sections"
+  "title" | "subtitle" | "location" | "category" | "recognition" | "readButtonLabel" | "verifiedBadgeLabel" | "sourcesHeading" | "editorialNote" | "sections"
 >;
 
 const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
@@ -13,6 +13,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "धलाबाड़ी, जलपाईगुड़ी, पश्चिम बंगाल, भारत",
     category: "स्वास्थ्य सुलभता · सामुदायिक स्वास्थ्य · सामाजिक प्रभाव",
     recognition: "पद्म श्री, 2017",
+    readButtonLabel: "पूरा संपादकीय पढ़ें (12 अध्याय)",
+    verifiedBadgeLabel: "स्रोत-सत्यापित संपादकीय",
+    sourcesHeading: "सत्यापित प्राथमिक स्रोत एवं संदर्भ",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. यह संपादकीय प्रकाशित साक्षात्कारों, संस्थागत रिपोर्टों और समाचार कवरेज पर आधारित है। आरोपों को स्थापित तथ्यों के बजाय रिपोर्ट किए गए आरोपों के रूप में प्रस्तुत किया गया है।",
     sections: [
       { heading: "1. दुनिया के 'एम्बुलेंस दादा' जानने से पहले", paragraphs: ["करीमुल हक, जिन्हें एम्बुलेंस दादा के नाम से जाना जाता है, जलपाईगुड़ी के धलाबाड़ी गाँव के एक चाय बागान कर्मकार थे।", "1991 (अल जज़ीरा) या 1995 (इंफोसिस फाउंडेशन रिपोर्ट) में समय पर एम्बुलेंस न मिलने के कारण उनकी माँ जफरन नेसा का निधन हो गया। इस त्रासदी ने उनके जीवन का उद्देश्य तय किया: कोई और परिवार ऐसी बेबसी न झेले।"] },
@@ -36,6 +39,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "ধলাবাড়ি, জলপাইগুড়ি, পশ্চিমবঙ্গ, ভারত",
     category: "স্বাস্থ্যসেবার সহজলভ্যতা · কমিউনিটি স্বাস্থ্য · সামাজিক প্রভাব",
     recognition: "পদ্মশ্রী, ২০১৭",
+    readButtonLabel: "সম্পূর্ণ সম্পাদকীয় পড়ুন (১২টি অধ্যায়)",
+    verifiedBadgeLabel: "উৎস-যাচাইকৃত সম্পাদকীয়",
+    sourcesHeading: "যাচাইকৃত প্রাথমিক উৎস ও তথ্যসূত্র",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. এই সম্পাদকীয়টি প্রকাশিত সাক্ষাৎকার, প্রাতিষ্ঠানিক প্রতিবেদন ও সংবাদ সূত্রের ওপর ভিত্তি করে রচিত।",
     sections: [
       { heading: "১. 'অ্যাম্বুলেন্স দাদা' হওয়ার আগের কথা", paragraphs: ["জলপাইগুড়ির ধলাবাড়ি গ্রামের চা বাগান শ্রমিক করিমুল হক ১৯৯১ (আল জাজিরা) বা ১৯৯৫ (ইনফোসিস ফাউন্ডেশন) সালে সময়মতো অ্যাম্বুলেন্স না পাওয়ায় তাঁর মা জাফরান নেসাকে হারান।", "সেই শোক থেকেই তিনি প্রতিজ্ঞা করেন—আর কোনো পরিবার যেন চিকিৎসার অভাবে প্রিয়জন না হারায়।"] },
@@ -59,6 +65,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "தலாபாரி, ஜல்பைகுரி, மேற்கு வங்காளம், இந்தியா",
     category: "சுகாதார அணுகல் · சமூக சுகாதாரம் · சமூக தாக்கம்",
     recognition: "பத்மஸ்ரீ, 2017",
+    readButtonLabel: "முழு கட்டுரையைப் படிக்கவும் (12 அத்தியாயங்கள்)",
+    verifiedBadgeLabel: "ஆதாரம்-சரிபார்க்கப்பட்ட கட்டுரை",
+    sourcesHeading: "சரிபார்க்கப்பட்ட முதன்மை ஆதாரங்கள்",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. இந்தக் கட்டுரை வெளியிடப்பட்ட நேர்காணல்கள் மற்றும் செய்தி அறிக்கைகளின் அடிப்படையில் உருவாக்கப்பட்டது.",
     sections: [
       { heading: "1. உலகம் 'ஆம்புலன்ஸ் தாதா' என அறிவதற்கு முன்", paragraphs: ["1991 (அல் ஜசீரா) அல்லது 1995 (இன்ஃபோசிஸ் அறிக்கை) இல் ஆம்புலன்ஸ் கிடைக்காததால் தாயார் ஜஃபரான் நேசாவை இழந்த பிறகு, கரிமுல் ஹக் மற்ற குடும்பங்களுக்கு உதவ முடிவு செய்தார்."] },
@@ -82,6 +91,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "ଧଳାବାଡ଼ି, ଜଳପାଇଗୁଡ଼ି, ପଶ୍ଚିମବଙ୍ଗ, ଭାରତ",
     category: "ସ୍ୱାସ୍ଥ୍ୟସେବା ସୁଲଭତା · ସାମୁଦାୟିକ ସ୍ୱାସ୍ଥ୍ୟ",
     recognition: "ପଦ୍ମଶ୍ରୀ, ୨୦୧୭",
+    readButtonLabel: "ସମ୍ପୂର୍ଣ୍ଣ ସମ୍ପାଦକୀୟ ପଢ଼ନ୍ତୁ (୧୨ ଅଧ୍ୟାୟ)",
+    verifiedBadgeLabel: "ଉତ୍ସ-ଯାଞ୍ଚିତ ସମ୍ପାଦକୀୟ",
+    sourcesHeading: "ଯାଞ୍ଚିତ ପ୍ରାଥମିକ ଉତ୍ସ ଓ ସନ୍ଦର୍ଭ",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. ଏହି ସମ୍ପାଦକୀୟ ପ୍ରକାଶିତ ସାକ୍ଷାତକାର ଏବଂ ରିପୋର୍ଟ ଉପରେ ଆଧାରିତ।",
     sections: [
       { heading: "୧. 'ଆମ୍ବୁଲାନ୍ସ ଦାଦା' ହେବା ପୂର୍ବରୁ", paragraphs: ["ସମୟରେ ଆମ୍ବୁଲାନ୍ସ ନ ମିଳିବାରୁ ମାଆ ଜାଫରାନ୍ ନେସାଙ୍କୁ ହରାଇବା ପରେ କରିମୁଲ ହକ୍ ଅନ୍ୟମାନଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ନିଷ୍ପତ୍ତି ନେଲେ।"] },
@@ -105,6 +117,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "Dhalabari, Jalpaiguri, Westbengalen, Indien",
     category: "Gesundheitszugang · Gemeindegesundheit · Soziale Wirkung",
     recognition: "Padma Shri, 2017",
+    readButtonLabel: "Vollständigen Leitartikel lesen (12 Kapitel)",
+    verifiedBadgeLabel: "Quellenverifizierter Leitartikel",
+    sourcesHeading: "Verifizierte Primärquellen & Nachweise",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. Dieser Beitrag basiert auf veröffentlichten Interviews und Medienberichten.",
     sections: [
       { heading: "1. Bevor die Welt ihn als Ambulance Dada kannte", paragraphs: ["Nachdem seine Mutter Jafaran Nesa starb, weil kein Krankenwagen rechtzeitig eintraf (1991 laut Al Jazeera, 1995 laut Infosys Foundation), schwor Karimul Haque, anderen Familien zu helfen."] },
@@ -128,6 +143,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "Dhalabari, Jalpaiguri, Bengala Occidental, India",
     category: "Accesibilidad Sanitaria · Salud Comunitaria",
     recognition: "Padma Shri, 2017",
+    readButtonLabel: "Leer editorial completo (12 capítulos)",
+    verifiedBadgeLabel: "Editorial verificado con fuentes",
+    sourcesHeading: "Fuentes primarias verificadas",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. Basado en entrevistas publicadas, informes institucionales y cobertura periodística.",
     sections: [
       { heading: "1. Antes de ser conocido como Ambulance Dada", paragraphs: ["Tras perder a su madre Jafaran Nesa por falta de ambulancia (1991 según Al Jazeera; 1995 según Infosys Foundation), decidió ayudar a otras familias."] },
@@ -151,6 +169,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "Dhalabari, Jalpaiguri, Bengale-Occidental, Inde",
     category: "Accès aux Soins · Santé Communautaire",
     recognition: "Padma Shri, 2017",
+    readButtonLabel: "Lire l'éditorial complet (12 chapitres)",
+    verifiedBadgeLabel: "Éditorial vérifié par les sources",
+    sourcesHeading: "Sources primaires vérifiées",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. Fondé sur des entretiens publiés, des rapports institutionnels et la presse.",
     sections: [
       { heading: "1. Avant d'être connu comme Ambulance Dada", paragraphs: ["Après avoir perdu sa mère Jafaran Nesa faute d'ambulance (1991 selon Al Jazeera, 1995 selon la Fondation Infosys), Karimul Haque a décidé d'agir."] },
@@ -174,6 +195,9 @@ const LOCALIZED_EDITORIALS: Record<string, LocalizedMeta> = {
     location: "Dhalabari, Jalpaiguri, Zapadni Bengal, Indija",
     category: "Dostupnost zdravstva · Zdravlje zajednice",
     recognition: "Padma Shri, 2017.",
+    readButtonLabel: "Pročitaj cijeli uvodnik (12 poglavlja)",
+    verifiedBadgeLabel: "Uvodnik provjeren izvorima",
+    sourcesHeading: "Provjereni primarni izvori",
     editorialNote: "UltimateHealth — Minimal Information. Real Information. Temeljeno na objavljenim intervjuima i medijskim izvješćima.",
     sections: [
       { heading: "1. Prije nego što je postao Ambulance Dada", paragraphs: ["Nakon smrti majke Jafaran Nese jer hitna pomoć nije stigla (1991. prema Al Jazeeri, 1995. prema Infosys Foundationu), odlučio je pomoći drugima."] },
@@ -205,6 +229,9 @@ export function getLocalizedKarimulEditorial(locale?: string): FullEditorialData
     location: loc.location,
     category: loc.category,
     recognition: loc.recognition,
+    readButtonLabel: loc.readButtonLabel,
+    verifiedBadgeLabel: loc.verifiedBadgeLabel,
+    sourcesHeading: loc.sourcesHeading,
     editorialNote: loc.editorialNote,
     sections: loc.sections,
   };
