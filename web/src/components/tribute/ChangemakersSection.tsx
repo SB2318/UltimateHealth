@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { Award, ExternalLink, Building } from "lucide-react";
+import { Award, ExternalLink, Building, BookOpen, X } from "lucide-react";
 import { getLocalizedChangemakers } from "@/data/tribute-pillars-i18n";
+import { KARIMUL_HAQUE_EDITORIAL } from "@/data/karimul-haque-editorial";
 
 export default function ChangemakersSection() {
   const t = useTranslations("tribute");
   const locale = useLocale();
+  const [editorialOpen, setEditorialOpen] = useState(false);
 
   const changemakers = getLocalizedChangemakers(locale);
 
@@ -309,6 +312,17 @@ export default function ChangemakersSection() {
               <span style={{ fontSize: "0.7rem", color: "#64748b" }}>
                 {t("sourcesListedNote")}
               </span>
+
+              {changemaker.id === "karimul-haque" && (
+                <button
+                  type="button"
+                  onClick={() => setEditorialOpen(true)}
+                  className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors cursor-pointer shadow-xs"
+                >
+                  <BookOpen size={14} />
+                  <span>Read Full Editorial (12 Chapters)</span>
+                </button>
+              )}
             </div>
           </div>
         ))}
@@ -334,6 +348,95 @@ export default function ChangemakersSection() {
           {t("howSelectedText")}
         </p>
       </div>
+
+      {/* Full Editorial Reader Modal for Karimul Haque */}
+      {editorialOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="karimul-editorial-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6"
+          onClick={() => setEditorialOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11111d] p-6 sm:p-8 shadow-2xl text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setEditorialOpen(false)}
+              aria-label="Close editorial"
+              className="sticky top-0 float-right p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-100/80 dark:bg-slate-800/80 transition-colors cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-600/10 text-teal-700 dark:text-teal-300 border border-teal-600/20">
+                {KARIMUL_HAQUE_EDITORIAL.recognition}
+              </span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {KARIMUL_HAQUE_EDITORIAL.location}
+              </span>
+            </div>
+
+            <h2
+              id="karimul-editorial-title"
+              className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug mb-3"
+            >
+              {KARIMUL_HAQUE_EDITORIAL.title}
+            </h2>
+
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pb-5 mb-6 border-b border-slate-200 dark:border-slate-800">
+              {KARIMUL_HAQUE_EDITORIAL.subtitle}
+            </p>
+
+            <div className="space-y-6">
+              {KARIMUL_HAQUE_EDITORIAL.sections.map((sec, idx) => (
+                <section key={idx}>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2.5">
+                    {sec.heading}
+                  </h3>
+                  <div className="space-y-2.5">
+                    {sec.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx} className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+
+            {/* Editorial Note */}
+            <div className="mt-8 p-4 rounded-xl border-l-4 border-teal-600 bg-teal-50/60 dark:bg-teal-950/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              {KARIMUL_HAQUE_EDITORIAL.editorialNote}
+            </div>
+
+            {/* Research References */}
+            <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                Research References &amp; Source Attribution
+              </h4>
+              <ol className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside">
+                {KARIMUL_HAQUE_EDITORIAL.references.map((ref, rIdx) => (
+                  <li key={rIdx}>
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-700 dark:text-teal-400 hover:underline font-medium"
+                    >
+                      {ref.title}
+                    </a>{" "}
+                    <span className="text-slate-400">— {ref.publisher}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
