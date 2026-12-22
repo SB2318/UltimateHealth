@@ -335,7 +335,7 @@ export default function ChangemakersSection() {
                   className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors cursor-pointer shadow-xs"
                 >
                   <BookOpen size={14} />
-                  <span>Read Full Editorial (12 Chapters)</span>
+                  <span>{editorial.readButtonLabel}</span>
                 </button>
               )}
             </div>
@@ -446,7 +446,7 @@ export default function ChangemakersSection() {
                   }}
                 >
                   <CheckCircle2 size={11} />
-                  Source-Verified Editorial
+                  {editorial.verifiedBadgeLabel}
                 </span>
               </div>
 
@@ -542,7 +542,7 @@ export default function ChangemakersSection() {
               {/* Verified Primary References */}
               <div style={{ borderTop: "1px solid var(--explorer-border, #e2e8f0)", paddingTop: "20px" }}>
                 <h4 style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748b", margin: "0 0 12px" }}>
-                  Verified Primary Sources &amp; Attribution
+                  {editorial.sourcesHeading}
                 </h4>
                 <ol style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.82rem" }}>
                   {editorial.references.map((ref, rIdx) => (

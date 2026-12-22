@@ -9,6 +9,9 @@ export interface FullEditorialData {
   location: string;
   category: string;
   recognition: string;
+  readButtonLabel: string;
+  verifiedBadgeLabel: string;
+  sourcesHeading: string;
   sections: EditorialSection[];
   editorialNote: string;
   references: { title: string; url: string; publisher: string }[];
@@ -21,6 +24,9 @@ export const KARIMUL_HAQUE_EDITORIAL: FullEditorialData = {
   location: "Dhalabari, Jalpaiguri, West Bengal, India",
   category: "Healthcare Accessibility · Community Healthcare · Social Impact",
   recognition: "Padma Shri, 2017",
+  readButtonLabel: "Read Full Editorial (12 Chapters)",
+  verifiedBadgeLabel: "Source-Verified Editorial",
+  sourcesHeading: "Verified Primary Sources & Attribution",
   sections: [
     {
       heading: "1. Before the world knew him as Ambulance Dada",
