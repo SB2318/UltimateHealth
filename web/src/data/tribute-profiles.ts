@@ -8204,6 +8204,28 @@ export const CHANGEMAKERS: Changemaker[] = [
       { title: "SEARCH Gadchiroli Field Research and HBNC Architecture", url: "https://searchforhealth.ngo/", publisher: "SEARCH" },
     ],
   },
+  {
+    id: "karimul-haque",
+    slug: "karimul-haque",
+    name: "Karimul Haque (Ambulance Dada)",
+    roleAndField: "Community Emergency Responder & Tea Garden Worker",
+    organization: "Karim ul Hak Manobseva Sadan Society",
+    country: "India",
+    countryFlag: "🇮🇳",
+    eraOrYear: "1995–Present",
+    focusArea: "Rural Emergency Medical Transport, Healthcare Accessibility & Infrastructure Equity",
+    documentedActions: "After losing his mother Jafaran Nesa because no ambulance could reach Dhalabari in time, tea garden worker Karimul Haque turned his ordinary motorcycle into a free emergency ambulance serving ~20 villages in Jalpaiguri, West Bengal—spending nearly half of his ~₹4,000 monthly wage on fuel and medicines despite public ridicule. He later donated 0.88 acres of land toward a community hospital, endured a 2019 retinal condition (treated at L V Prasad Eye Institute) and a 2021 Chel River bamboo-bridge obstruction, and underwent pacemaker implantation in January 2026.",
+    measurableImpact: "Awarded the Padma Shri (2017) and supported with a sidecar-equipped motorcycle by Bajaj Auto and hospital construction grants by Infosys Foundation. In December 2026, a public controversy emerged around reported ₹25,000 book royalties and credit for his biography and upcoming film—highlighting the need for fair recognition and transparent agreements for grassroots changemakers.",
+    relevanceToHumanity: "An individual can become a lifeline for thousands, but no community should have to depend on one person's extraordinary sacrifice to compensate for a lack of rural healthcare infrastructure, bridges, and emergency medical networks.",
+    references: [
+      { title: "India's Ambulance Dada", url: "https://www.aljazeera.com/features/2017/10/16/indias-ambulance-dada", publisher: "Al Jazeera (2017)" },
+      { title: "How North Bengal's Bike Ambulance Dada Is Saving Lives", url: "https://www.hindustantimes.com/kolkata/how-north-bengal-s-bike-ambulance-dada-is-saving-lives/story-66aVHiLbElBP46hKVMovNJ.html", publisher: "Hindustan Times (2016)" },
+      { title: "Treating the Bike-Ambulance-Dada", url: "https://www.lvpei.org/news/treating-the-bike-ambulance-dada/", publisher: "L V Prasad Eye Institute (2019)" },
+      { title: "Infosys Foundation Annual Report 2020–21", url: "https://www.infosys.com/infosys-foundation/about/reports/documents/infosys-foundation-report-2020-21.pdf", publisher: "Infosys Foundation" },
+      { title: "Karimul's Cardiac Emergency & Pacemaker Treatment", url: "https://www.anandabazar.com/entertainment/actor-mp-dev-visit-bike-ambulance-dada-karimul-hauque-after-pacemaker-implantation-dgtl/cid/1660906", publisher: "Anandabazar Patrika (Jan 2026)" },
+      { title: "Biography Royalty & Credit Controversy", url: "https://uttarbangasambad.com/bike-ambulance-dada-bike-ambulance-dada-controversy-over-author-credit-karimul-haque-reaction/", publisher: "Uttar Banga Sambad (Dec 2026)" },
+    ],
+  },
 ];
 
 
