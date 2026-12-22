@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { Award, ExternalLink, Building, BookOpen, X } from "lucide-react";
+import { Award, ExternalLink, Building, BookOpen, X, CheckCircle2, Shield } from "lucide-react";
 import { getLocalizedChangemakers } from "@/data/tribute-pillars-i18n";
 import { KARIMUL_HAQUE_EDITORIAL } from "@/data/karimul-haque-editorial";
 
@@ -12,6 +12,20 @@ export default function ChangemakersSection() {
   const [editorialOpen, setEditorialOpen] = useState(false);
 
   const changemakers = getLocalizedChangemakers(locale);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEditorialOpen(false);
+    };
+    if (editorialOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [editorialOpen]);
 
   return (
     <div style={{ width: "100%", boxSizing: "border-box" }}>
@@ -349,90 +363,203 @@ export default function ChangemakersSection() {
         </p>
       </div>
 
-      {/* Full Editorial Reader Modal for Karimul Haque */}
+      {/* Full Editorial Reader Modal (Matches Remember ProfileDetailModal Design) */}
       {editorialOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="karimul-editorial-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6"
-          onClick={() => setEditorialOpen(false)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setEditorialOpen(false);
+          }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px 16px",
+            backgroundColor: "rgba(0, 0, 0, 0.65)",
+            backdropFilter: "blur(8px)",
+            boxSizing: "border-box",
+          }}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11111d] p-6 sm:p-8 shadow-2xl text-left"
-            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: "760px",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              background: "var(--explorer-surface, #ffffff)",
+              border: "1px solid var(--explorer-border, #e2e8f0)",
+              borderRadius: "24px",
+              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.25)",
+              display: "flex",
+              flexDirection: "column",
+              boxSizing: "border-box",
+              textAlign: "left",
+            }}
           >
-            <button
-              type="button"
-              onClick={() => setEditorialOpen(false)}
-              aria-label="Close editorial"
-              className="sticky top-0 float-right p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-100/80 dark:bg-slate-800/80 transition-colors cursor-pointer"
+            {/* Sticky Header Bar */}
+            <div
+              style={{
+                position: "sticky",
+                top: 0,
+                zIndex: 10,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "16px 24px",
+                background: "var(--explorer-surface, #ffffff)",
+                borderBottom: "1px solid var(--explorer-border, #e2e8f0)",
+              }}
             >
-              <X size={18} />
-            </button>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                <span
+                  style={{
+                    fontSize: "0.72rem",
+                    fontWeight: 800,
+                    color: "#2563eb",
+                    background: "rgba(59, 130, 246, 0.1)",
+                    padding: "3px 8px",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(59, 130, 246, 0.25)",
+                  }}
+                >
+                  {KARIMUL_HAQUE_EDITORIAL.recognition}
+                </span>
+                <span
+                  style={{
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    color: "#059669",
+                    background: "rgba(16, 185, 129, 0.1)",
+                    padding: "3px 8px",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(16, 185, 129, 0.25)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                  }}
+                >
+                  <CheckCircle2 size={11} />
+                  Source-Verified Editorial
+                </span>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-600/10 text-teal-700 dark:text-teal-300 border border-teal-600/20">
-                {KARIMUL_HAQUE_EDITORIAL.recognition}
-              </span>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {KARIMUL_HAQUE_EDITORIAL.location}
-              </span>
+              <button
+                type="button"
+                onClick={() => setEditorialOpen(false)}
+                aria-label="Close dialog"
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: "6px",
+                  borderRadius: "50%",
+                  color: "#94a3b8",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <X size={18} />
+              </button>
             </div>
 
-            <h2
-              id="karimul-editorial-title"
-              className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug mb-3"
-            >
-              {KARIMUL_HAQUE_EDITORIAL.title}
-            </h2>
+            {/* Modal Body */}
+            <div style={{ padding: "28px 24px 36px", display: "flex", flexDirection: "column", gap: "24px" }}>
+              {/* Hero Summary */}
+              <div style={{ borderBottom: "1px solid var(--explorer-border, #e2e8f0)", paddingBottom: "20px" }}>
+                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0d9488", marginBottom: "6px" }}>
+                  🇮🇳 {KARIMUL_HAQUE_EDITORIAL.location} · {KARIMUL_HAQUE_EDITORIAL.category}
+                </div>
+                <h2
+                  id="karimul-editorial-title"
+                  style={{
+                    fontSize: "clamp(1.35rem, 2.5vw, 1.75rem)",
+                    fontWeight: 800,
+                    color: "var(--site-heading, #0f172a)",
+                    lineHeight: 1.25,
+                    margin: "0 0 10px",
+                  }}
+                >
+                  {KARIMUL_HAQUE_EDITORIAL.title}
+                </h2>
+                <p style={{ fontSize: "0.9rem", lineHeight: 1.65, color: "var(--explorer-text-secondary, #475569)", margin: 0 }}>
+                  {KARIMUL_HAQUE_EDITORIAL.subtitle}
+                </p>
+              </div>
 
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pb-5 mb-6 border-b border-slate-200 dark:border-slate-800">
-              {KARIMUL_HAQUE_EDITORIAL.subtitle}
-            </p>
-
-            <div className="space-y-6">
-              {KARIMUL_HAQUE_EDITORIAL.sections.map((sec, idx) => (
-                <section key={idx}>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2.5">
-                    {sec.heading}
-                  </h3>
-                  <div className="space-y-2.5">
-                    {sec.paragraphs.map((p, pIdx) => (
-                      <p key={pIdx} className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-
-            {/* Editorial Note */}
-            <div className="mt-8 p-4 rounded-xl border-l-4 border-teal-600 bg-teal-50/60 dark:bg-teal-950/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              {KARIMUL_HAQUE_EDITORIAL.editorialNote}
-            </div>
-
-            {/* Research References */}
-            <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-                Research References &amp; Source Attribution
-              </h4>
-              <ol className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside">
-                {KARIMUL_HAQUE_EDITORIAL.references.map((ref, rIdx) => (
-                  <li key={rIdx}>
-                    <a
-                      href={ref.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-teal-700 dark:text-teal-400 hover:underline font-medium"
-                    >
-                      {ref.title}
-                    </a>{" "}
-                    <span className="text-slate-400">— {ref.publisher}</span>
-                  </li>
+              {/* 12 Chapters + Conclusion */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                {KARIMUL_HAQUE_EDITORIAL.sections.map((sec, idx) => (
+                  <section
+                    key={idx}
+                    style={{
+                      background: "var(--explorer-bg, #f8fafc)",
+                      border: "1px solid var(--explorer-border, #e2e8f0)",
+                      borderRadius: "16px",
+                      padding: "18px 20px",
+                    }}
+                  >
+                    <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "var(--site-heading, #0f172a)", margin: "0 0 10px" }}>
+                      {sec.heading}
+                    </h3>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      {sec.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx} style={{ fontSize: "0.875rem", lineHeight: 1.7, color: "var(--explorer-text-secondary, #334155)", margin: 0 }}>
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  </section>
                 ))}
-              </ol>
+              </div>
+
+              {/* Editorial Verification Note */}
+              <div
+                style={{
+                  padding: "16px 20px",
+                  borderRadius: "14px",
+                  borderLeft: "4px solid #0d9488",
+                  background: "rgba(13, 148, 136, 0.06)",
+                  fontSize: "0.82rem",
+                  lineHeight: 1.6,
+                  color: "var(--explorer-text-secondary, #475569)",
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "flex-start",
+                }}
+              >
+                <Shield size={16} style={{ color: "#0d9488", flexShrink: 0, marginTop: "2px" }} />
+                <span>{KARIMUL_HAQUE_EDITORIAL.editorialNote}</span>
+              </div>
+
+              {/* Verified Primary References */}
+              <div style={{ borderTop: "1px solid var(--explorer-border, #e2e8f0)", paddingTop: "20px" }}>
+                <h4 style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "#64748b", margin: "0 0 12px" }}>
+                  Verified Primary Sources &amp; Attribution
+                </h4>
+                <ol style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.82rem" }}>
+                  {KARIMUL_HAQUE_EDITORIAL.references.map((ref, rIdx) => (
+                    <li key={rIdx} style={{ color: "var(--explorer-text-secondary, #475569)" }}>
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "#2563eb", fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}
+                      >
+                        <span>{ref.title}</span>
+                        <ExternalLink size={11} />
+                      </a>{" "}
+                      <span style={{ color: "#64748b" }}>— {ref.publisher}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
         </div>
