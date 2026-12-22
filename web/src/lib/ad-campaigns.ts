@@ -10,7 +10,29 @@
  */
 
 import type { HealthcareAdCampaign } from "@/types/ad";
-import { isValidHealthcareAd } from "./ad-helpers.mjs";
+import {
+  DEFAULT_AD_SLOT_CONFIG,
+  isAdSlotEnabled,
+  isValidHealthcareAd,
+} from "./ad-helpers.mjs";
+
+export { DEFAULT_AD_SLOT_CONFIG, isAdSlotEnabled };
+
+/**
+ * Independent per-placement enable/disable overrides.
+ * Set a placement key to `false` to disable that specific ad slot globally.
+ */
+export const AD_SLOT_OVERRIDES: Record<string, boolean> = {};
+
+/**
+ * Checks whether an ad placement slot is currently enabled.
+ */
+export function isPlacementEnabled(
+  placement: string,
+  propEnabled?: boolean
+): boolean {
+  return isAdSlotEnabled(placement, AD_SLOT_OVERRIDES, propEnabled);
+}
 
 /**
  * Active direct healthcare partnership campaigns.
@@ -37,6 +59,7 @@ export const ACTIVE_AD_CAMPAIGNS: HealthcareAdCampaign[] = [
 export function getActiveCampaignForPlacement(
   placement: string
 ): HealthcareAdCampaign | null {
+  if (!isPlacementEnabled(placement)) return null;
   const normalized = (placement || "").trim().toLowerCase();
 
   const campaign = ACTIVE_AD_CAMPAIGNS.find(

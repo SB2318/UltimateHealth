@@ -366,6 +366,12 @@ export default function ArticlePageClient({
             id="article-body"
             className="w-full max-w-[860px] mx-auto px-4 sm:px-6 lg:px-8 pb-24"
           >
+            <HealthcareAdSlot
+              placement="article-intro-slot"
+              variant="compact"
+              locale={currentLocale}
+              className="mt-6 mb-6"
+            />
             <article
               aria-label={article.title}
               className="[font-size:var(--article-font-size)] transition-all duration-200"
@@ -408,6 +414,13 @@ export default function ArticlePageClient({
                 </div>
               </aside>
             )}
+
+            <HealthcareAdSlot
+              placement="article-in-content-slot"
+              variant="in-feed"
+              locale={currentLocale}
+              className="mt-8"
+            />
           </div>
 
           {/* ── Public health resources (ad-slot fallback placement) ── */}

@@ -215,3 +215,58 @@ export function pickRandomHealthResource(resources, seedOrIndex) {
   const randomIdx = Math.floor(Math.random() * pool.length);
   return pool[randomIdx];
 }
+
+/**
+ * Per-placement configuration registry.
+ * Every ad slot can be enabled/disabled independently or overridden via NEXT_PUBLIC_DISABLED_AD_SLOTS.
+ */
+export const DEFAULT_AD_SLOT_CONFIG = {
+  "hero-cta-slot": { enabled: true, variant: "compact" },
+  "purpose-pillar-slot": { enabled: true, variant: "banner" },
+  "homepage-articles-slot": { enabled: true, variant: "banner" },
+  "homepage-programs-slot": { enabled: true, variant: "compact" },
+  "article-sidebar": { enabled: true, variant: "sidebar" },
+  "article-intro-slot": { enabled: true, variant: "compact" },
+  "article-in-content-slot": { enabled: true, variant: "in-feed" },
+  "article-footer": { enabled: true, variant: "banner" },
+  "articles-listing-banner": { enabled: true, variant: "banner" },
+  "articles-listing-in-feed": { enabled: true, variant: "in-feed" },
+  "podcasts-listing-banner": { enabled: true, variant: "compact" },
+  "podcasts-listing-in-feed": { enabled: true, variant: "in-feed" },
+  "podcast-detail-banner": { enabled: true, variant: "compact" },
+  "podcast-detail-footer": { enabled: true, variant: "banner" },
+  "health-awareness": { enabled: true, variant: "banner" },
+  "glossary-directory-banner": { enabled: true, variant: "compact" },
+  "glossary-bottom-banner": { enabled: true, variant: "banner" },
+  "health-resources-banner": { enabled: true, variant: "compact" },
+  "about-community-slot": { enabled: true, variant: "banner" },
+  "apps-directory-banner": { enabled: true, variant: "banner" },
+  "contribute-banner": { enabled: true, variant: "banner" },
+};
+
+/**
+ * Resolves whether a named ad placement slot should be rendered.
+ * Supports explicit prop override, config map override, and env opt-out.
+ */
+export function isAdSlotEnabled(placement, overrides, propEnabled) {
+  if (typeof propEnabled === "boolean") return propEnabled;
+  const normalized = typeof placement === "string" ? placement.trim().toLowerCase() : "";
+  if (!normalized) return false;
+
+  if (overrides && typeof overrides === "object" && typeof overrides[normalized] === "boolean") {
+    return overrides[normalized];
+  }
+
+  const envDisabled =
+    typeof process !== "undefined" &&
+    process.env &&
+    typeof process.env.NEXT_PUBLIC_DISABLED_AD_SLOTS === "string"
+      ? process.env.NEXT_PUBLIC_DISABLED_AD_SLOTS.split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean)
+      : [];
+  if (envDisabled.includes(normalized)) return false;
+
+  const defaultEntry = DEFAULT_AD_SLOT_CONFIG[normalized];
+  return defaultEntry ? defaultEntry.enabled !== false : true;
+}

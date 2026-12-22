@@ -711,6 +711,13 @@ export default function PodcastsClient({
                 </div>
               ) : filteredPodcasts.length > 0 ? (
                 <>
+                  <HealthcareAdSlot
+                    placement="podcasts-listing-banner"
+                    variant="compact"
+                    locale={locale}
+                    className="mb-6"
+                  />
+
                   <div style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
@@ -718,7 +725,7 @@ export default function PodcastsClient({
                     opacity: isLoading ? 0.6 : 1,
                     transition: "opacity 0.2s ease",
                   }}>
-                    {filteredPodcasts.map((podcast) => (
+                    {filteredPodcasts.slice(0, 3).map((podcast) => (
                       <PodcastCard
                         key={podcast._id}
                         podcast={podcast}
@@ -729,6 +736,35 @@ export default function PodcastsClient({
                       />
                     ))}
                   </div>
+
+                  {filteredPodcasts.length > 3 && (
+                    <>
+                      <HealthcareAdSlot
+                        placement="podcasts-listing-in-feed"
+                        variant="in-feed"
+                        locale={locale}
+                        className="my-6"
+                      />
+                      <div style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+                        gap: "24px",
+                        opacity: isLoading ? 0.6 : 1,
+                        transition: "opacity 0.2s ease",
+                      }}>
+                        {filteredPodcasts.slice(3).map((podcast) => (
+                          <PodcastCard
+                            key={podcast._id}
+                            podcast={podcast}
+                            isPlaying={isPlaying && currentPodcast?._id === podcast._id}
+                            onPlayToggle={handlePlayToggle}
+                            onSelectSeries={(id) => { setSelectedEpisodeId(id); setActiveTab("podcasts"); }}
+                            locale={locale}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
 
                   {/* Pagination */}
                   {totalPages > 1 && (

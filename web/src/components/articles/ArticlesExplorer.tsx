@@ -8,6 +8,7 @@ import { Search, X, Globe, ChevronLeft, ChevronRight, Loader2 } from "lucide-rea
 import { resolveArticleImageUrl } from "@/lib/article-image";
 import { getApiUrl } from "@/lib/api";
 import type { ApiArticle, ApiArticlesResponse } from "@/types/api-article";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 
 interface ArticlesExplorerProps {
   initialArticles: ApiArticle[];
@@ -517,19 +518,52 @@ export default function ArticlesExplorer({
           </button>
         </div>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-            gap: "24px",
-            opacity: isLoading ? 0.6 : 1,
-            transition: "opacity 0.2s ease",
-          }}
-        >
-          {articles.map((article) => (
-            <ArticleCard key={article._id} article={article} locale={locale} />
-          ))}
-        </div>
+        <>
+          <HealthcareAdSlot
+            placement="articles-listing-banner"
+            variant="compact"
+            locale={locale}
+            className="mb-6"
+          />
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+              gap: "24px",
+              opacity: isLoading ? 0.6 : 1,
+              transition: "opacity 0.2s ease",
+            }}
+          >
+            {articles.slice(0, 3).map((article) => (
+              <ArticleCard key={article._id} article={article} locale={locale} />
+            ))}
+          </div>
+
+          {articles.length > 3 && (
+            <>
+              <HealthcareAdSlot
+                placement="articles-listing-in-feed"
+                variant="in-feed"
+                locale={locale}
+                className="my-6"
+              />
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+                  gap: "24px",
+                  opacity: isLoading ? 0.6 : 1,
+                  transition: "opacity 0.2s ease",
+                }}
+              >
+                {articles.slice(3).map((article) => (
+                  <ArticleCard key={article._id} article={article} locale={locale} />
+                ))}
+              </div>
+            </>
+          )}
+        </>
       )}
 
       {/* ── Pagination ── */}

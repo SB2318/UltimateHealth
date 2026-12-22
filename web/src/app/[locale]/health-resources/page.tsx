@@ -11,6 +11,7 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
 import HealthResourcesExplorer from "@/components/health-resources/HealthResourcesExplorer";
+import HealthcareAdSlot from "@/components/ads/HealthcareAdSlot";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -102,6 +103,13 @@ export default async function HealthResourcesPage({ params }: PageProps) {
             </strong>
             {HEALTH_RESOURCES_DISCLAIMER}
           </div>
+
+          <HealthcareAdSlot
+            placement="health-resources-banner"
+            variant="compact"
+            locale={locale}
+            className="mb-8"
+          />
 
           <HealthResourcesExplorer resources={resources} locale={locale} />
         </section>

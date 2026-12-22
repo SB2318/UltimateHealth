@@ -48,6 +48,7 @@ export interface HealthcareAdSlotProps {
   variant?: AdSlotVariant;
   locale?: string;
   className?: string;
+  enabled?: boolean;
 }
 
 export type AdSlotDisplayMode =
