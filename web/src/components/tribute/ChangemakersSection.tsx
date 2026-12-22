@@ -4,12 +4,13 @@ import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Award, ExternalLink, Building, BookOpen, X, CheckCircle2, Shield } from "lucide-react";
 import { getLocalizedChangemakers } from "@/data/tribute-pillars-i18n";
-import { KARIMUL_HAQUE_EDITORIAL } from "@/data/karimul-haque-editorial";
+import { getLocalizedKarimulEditorial } from "@/data/karimul-haque-editorial-i18n";
 
 export default function ChangemakersSection() {
   const t = useTranslations("tribute");
   const locale = useLocale();
   const [editorialOpen, setEditorialOpen] = useState(false);
+  const editorial = getLocalizedKarimulEditorial(locale);
 
   const changemakers = getLocalizedChangemakers(locale);
 
@@ -428,7 +429,7 @@ export default function ChangemakersSection() {
                     border: "1px solid rgba(59, 130, 246, 0.25)",
                   }}
                 >
-                  {KARIMUL_HAQUE_EDITORIAL.recognition}
+                  {editorial.recognition}
                 </span>
                 <span
                   style={{
@@ -474,7 +475,7 @@ export default function ChangemakersSection() {
               {/* Hero Summary */}
               <div style={{ borderBottom: "1px solid var(--explorer-border, #e2e8f0)", paddingBottom: "20px" }}>
                 <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0d9488", marginBottom: "6px" }}>
-                  🇮🇳 {KARIMUL_HAQUE_EDITORIAL.location} · {KARIMUL_HAQUE_EDITORIAL.category}
+                  🇮🇳 {editorial.location} · {editorial.category}
                 </div>
                 <h2
                   id="karimul-editorial-title"
@@ -486,16 +487,16 @@ export default function ChangemakersSection() {
                     margin: "0 0 10px",
                   }}
                 >
-                  {KARIMUL_HAQUE_EDITORIAL.title}
+                  {editorial.title}
                 </h2>
                 <p style={{ fontSize: "0.9rem", lineHeight: 1.65, color: "var(--explorer-text-secondary, #475569)", margin: 0 }}>
-                  {KARIMUL_HAQUE_EDITORIAL.subtitle}
+                  {editorial.subtitle}
                 </p>
               </div>
 
               {/* 12 Chapters + Conclusion */}
               <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                {KARIMUL_HAQUE_EDITORIAL.sections.map((sec, idx) => (
+                {editorial.sections.map((sec, idx) => (
                   <section
                     key={idx}
                     style={{
@@ -535,7 +536,7 @@ export default function ChangemakersSection() {
                 }}
               >
                 <Shield size={16} style={{ color: "#0d9488", flexShrink: 0, marginTop: "2px" }} />
-                <span>{KARIMUL_HAQUE_EDITORIAL.editorialNote}</span>
+                <span>{editorial.editorialNote}</span>
               </div>
 
               {/* Verified Primary References */}
@@ -544,7 +545,7 @@ export default function ChangemakersSection() {
                   Verified Primary Sources &amp; Attribution
                 </h4>
                 <ol style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.82rem" }}>
-                  {KARIMUL_HAQUE_EDITORIAL.references.map((ref, rIdx) => (
+                  {editorial.references.map((ref, rIdx) => (
                     <li key={rIdx} style={{ color: "var(--explorer-text-secondary, #475569)" }}>
                       <a
                         href={ref.url}
