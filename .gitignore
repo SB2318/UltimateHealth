@@ -74,6 +74,7 @@ yarn-error.log
 
 # testing
 /coverage
+credentials.json
 
 # Yarn
 .yarn/*

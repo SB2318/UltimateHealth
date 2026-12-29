@@ -24,6 +24,8 @@ import {
   THEME_PREFERENCES,
 } from '../../lib/ui/themePreference';
 import HipaaComplianceModal from '../../components/common/HipaaComplianceModal';
+import { useVersionCheck } from '../../hooks/app/useVersionCheck';
+import UpdateModal from '../../components/auth/UpdateModal';
 type SettingsScreenProps = { navigation: any };
 
 // ─── Section Header ───────────────────────────────────────────────────────────
@@ -129,6 +131,15 @@ const SettingsScreen = ({ navigation }: SettingsScreenProps) => {
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [themeModalVisible, setThemeModalVisible] = useState(false);
   const [showHipaaModal, setShowHipaaModal] = useState(false);
+  const {
+    visible: updateModalVisible,
+    storeUrl,
+    currentVersion,
+    latestVersion,
+    isMandatory,
+    checkForUpdate,
+    dismissUpdate,
+  } = useVersionCheck({ autoCheck: false });
 
   const currentLangInfo = supportedLanguages.find(
     (l) => l.code === currentLanguage || l.bcp47 === currentLanguage,
@@ -390,6 +401,14 @@ const SettingsScreen = ({ navigation }: SettingsScreenProps) => {
             label={t('settings.aboutApp')}
             sublabel={t('settings.aboutAppSub')}
             onPress={() => go('AboutScreen')}
+            isDark={isDark}
+          />
+          <SettingsRow
+            icon="cellphone-arrow-down"
+            iconColor="#10B981"
+            label={t('settings.checkForUpdates')}
+            sublabel={`${t('settings.checkForUpdatesSub')} (v${currentVersion})`}
+            onPress={() => checkForUpdate({ isManual: true })}
             isDark={isDark}
           />
         </View>
@@ -690,6 +709,15 @@ const SettingsScreen = ({ navigation }: SettingsScreenProps) => {
       <HipaaComplianceModal
         visible={showHipaaModal}
         onClose={() => setShowHipaaModal(false)}
+      />
+
+      <UpdateModal
+        visible={updateModalVisible}
+        storeUrl={storeUrl}
+        currentVersion={currentVersion}
+        latestVersion={latestVersion}
+        isMandatory={isMandatory}
+        onClose={dismissUpdate}
       />
     </SafeAreaView>
   );

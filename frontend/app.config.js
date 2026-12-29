@@ -91,7 +91,7 @@ const defaultStaticConfig = {
     },
     predictiveBackGestureEnabled: false,
     package: "com.anonymous.UltimateHealth",
-    versionCode: 59
+    versionCode: 60
   },
   web: {
     output: "single",
