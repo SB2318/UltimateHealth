@@ -123,7 +123,9 @@ const defaultStaticConfig = {
       "expo-build-properties",
       {
         android: {
-          minSdkVersion: 26
+          minSdkVersion: 26,
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true
         }
       }
     ],
