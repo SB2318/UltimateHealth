@@ -168,6 +168,7 @@ const handleError = async (error: any) => {
             return axios(originalRequest);
           }
         }
+        processQueue(error, null);
       } catch (refreshError) {
         processQueue(refreshError, null);
       } finally {
